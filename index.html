@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活在當下 · 我要伸展</title>
+<style id="mainCss">
+  :root{--ink:#eef7ff;--soft:rgba(232,245,255,.72);--line:rgba(255,255,255,.22);--acc:#bfe6fb;--gold:#ffd76a;--green:#8fd9b6}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:linear-gradient(170deg,#0d2a44,#1b527a);background-attachment:fixed;color:var(--ink);min-height:100vh;
+       font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:760px;margin:0 auto;padding:10px 10px 30px}
+  header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  h1{font-family:"LXGW WenKai TC","Kaiti TC","DFKai-SB","KaiTi",serif;font-size:22px;margin:0;letter-spacing:.08em}
+  .sub{color:var(--soft);font-size:12.5px}
+  button,select{font:inherit;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;height:34px;padding:0 12px;cursor:pointer}
+  button:hover,button:focus-visible,select:focus-visible{background:rgba(255,255,255,.18);outline:none}
+  select option{color:#1f1d1b;background:#f4ede4}
+  .vol{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--soft)}
+  .vol input{width:120px;accent-color:var(--acc)}
+  .run .vol{margin-top:8px}
+  .ok{background:rgba(143,217,182,.25)!important;border-color:var(--green)!important}
+  .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--soft)}
+  .top label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+  .top .all{margin-left:auto;border-color:var(--green);color:#bdf0d6;background:rgba(143,217,182,.14)}
+  .top .all:hover{background:var(--green);color:#0f3325}
+  [hidden]{display:none!important}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+  .tabs button{height:36px;border-radius:10px;font-size:14px;white-space:nowrap;padding:0 4px;font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif}
+  .tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#0f3325;font-weight:700}
+  .tbtn{min-width:84px;height:46px;font-size:17px;border-radius:12px}
+  .tap{height:64px;min-width:150px;font-size:22px;border-color:var(--gold);color:var(--gold);background:rgba(255,215,106,.12);border-radius:16px}
+  .res{font-size:14px;line-height:1.7;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);text-align:left}
+  .res b{color:var(--gold)}
+  table.nm{border-collapse:collapse;font-size:12.5px;margin:6px auto}
+  table.nm td,table.nm th{border:1px solid var(--line);padding:2px 8px;text-align:center}
+  .gh{display:flex;align-items:center;gap:8px;margin:10px 2px 6px}
+  .gh b{font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif;font-size:16px}
+  .gh .meta{flex:1}
+  .gh button{height:30px;font-size:12.5px;border-color:var(--green);color:#bdf0d6;background:rgba(143,217,182,.14)}
+  .intro{font-size:13px;line-height:1.65;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .intro b{color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+  .card{display:flex;gap:6px;align-items:center;text-align:left;height:auto;border-radius:12px;padding:5px 8px 5px 5px;width:100%}
+  .card svg{width:48px;height:58px;flex:none;background:rgba(0,0,0,.18);border-radius:8px}
+  .card b{display:block;font-size:14.5px;font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif}
+  .card span{display:block;color:var(--soft);font-size:11.5px;line-height:1.4}
+  .note{color:var(--soft);font-size:12px;line-height:1.55;margin:8px 2px}
+  .panel{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .ph b{font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif;font-size:19px}
+  .ph .sp{flex:1}
+  .frames{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  .fr{flex:1 1 0;min-width:90px;max-width:170px;text-align:center}
+  .fr svg{width:100%;height:auto;background:rgba(0,0,0,.2);border-radius:10px;border:2px solid transparent;transition:border-color .2s}
+  .fr.active svg{border-color:var(--gold)}
+  .fr i{display:block;font-style:normal;font-size:11.5px;color:var(--soft);margin-top:2px;line-height:1.35}
+  ol.steps{margin:8px 0 4px;padding-left:20px;line-height:1.65;font-size:14px}
+  .why{color:var(--soft);font-size:12.5px;line-height:1.6;margin:4px 0}
+  .warn{font-size:12.5px;line-height:1.55;background:rgba(255,215,106,.12);border:1px solid rgba(255,215,106,.4);border-radius:10px;padding:5px 9px;margin:6px 0}
+  .run{text-align:center;margin:8px 0 4px}
+  .now{font-size:18px;font-weight:700;font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif;min-height:26px}
+  .count{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .meta{color:var(--soft);font-size:12px}
+  .prog{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0}
+  .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s linear}
+  .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .go{border-color:var(--green);color:#bdf0d6;background:rgba(143,217,182,.14);min-width:110px}
+  .go:hover{background:var(--green);color:#0f3325}
+  details.refs{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:2px 12px;background:rgba(255,255,255,.04)}
+  details.refs summary{cursor:pointer;padding:6px 0;font-weight:700;color:var(--acc);font-size:13.5px}
+  details.refs ul{margin:0 0 8px;padding-left:18px;line-height:1.75;font-size:13px}
+  a{color:var(--acc)}
+  footer{color:var(--soft);font-size:11.5px;text-align:center;margin-top:14px}
+  body.embedded header{display:none}
+  details.tbl{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.18);padding:2px 8px 8px}
+  details.tbl summary{cursor:pointer;padding:7px 2px;display:flex;gap:10px;align-items:baseline;list-style:none}
+  details.tbl summary::before{content:'▸';color:var(--acc)} details.tbl[open] summary::before{content:'▾'}
+  details.tbl summary b{font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif;font-size:16px}
+  .sumrow{display:grid;grid-template-columns:repeat(3,1fr) 2.2fr;gap:6px;margin:2px 0 8px}
+  .sumrow>div{background:rgba(255,255,255,.06);border-radius:10px;padding:4px 6px;text-align:center}
+  .sumrow b{display:block;font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+  .sumrow span{font-size:11px;color:var(--soft)}
+  .wk{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+  .wd{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;width:22px;height:34px;border-radius:6px;background:rgba(255,255,255,.07);font-size:11px;color:#0f3325;font-weight:700}
+  .wd i{font-style:normal;font-size:10px;color:var(--soft);font-weight:400}
+  .wd.on{background:var(--green)} .wd.on i{color:#0f3325} .wd.td{outline:1.5px solid var(--gold)}
+  .wk .wkl{flex-basis:100%;font-size:10.5px!important}
+  table.act{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.act th{font-weight:400;color:var(--soft);font-size:11.5px;text-align:left;padding:2px 4px;border-bottom:1px solid var(--line)}
+  table.act td{padding:3px 4px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:middle}
+  table.act td:nth-child(2){white-space:nowrap;color:var(--soft)}
+  table.act td:nth-child(4),table.act td:nth-child(5),table.act th:nth-child(4),table.act th:nth-child(5){text-align:center;white-space:nowrap}
+  table.act td:nth-child(3){font-size:11.5px;color:#d9eefc}
+  table.act td:nth-child(3) small{display:block;color:var(--gold);font-size:11px}
+  table.act tr.gr td{background:rgba(191,230,251,.1);color:var(--acc);font-weight:700;padding:5px 4px;cursor:pointer}
+  table.act tr.gr td:nth-child(2){font-weight:400;font-size:11.5px;color:var(--soft)}
+  table.act tr.gr.cur td{background:rgba(143,217,182,.22);color:#bdf0d6}
+  table.act tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+  table.act tr.dn td{background:rgba(143,217,182,.08)}
+  table.act tfoot td{font-weight:700;color:var(--gold);padding-top:5px}
+  .an{height:auto;min-height:26px;padding:2px 8px;border-radius:8px;font-size:13px;text-align:left;font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif;white-space:nowrap}
+  .tk{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+  .tk input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+  .tk small{color:var(--gold);font-size:11px}
+  .tnote{font-size:11.5px;color:var(--soft);line-height:1.55;margin-top:6px}
+  .tnote button{height:26px;font-size:11.5px;padding:0 8px;margin-left:4px}
+  @media (max-width:420px){ .sumrow{grid-template-columns:repeat(3,1fr)} .sumrow .wk{grid-column:1/-1} table.act{font-size:12px} .an{padding:2px 5px;font-size:12.5px;white-space:normal;max-width:5.2em} table.act th,table.act td{padding-left:2px;padding-right:2px} }
+  @media (max-width:420px){ .tabs button{font-size:12.5px} .grid{grid-template-columns:1fr 1fr} .card svg{width:40px;height:50px} .count{font-size:34px} }
+  .anat{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+  .anat button{border-color:#f783ac;color:#ffd0e2;background:linear-gradient(90deg,rgba(247,131,172,.22),rgba(77,171,247,.22));font-weight:700}
+  .anat button+button{border-color:#ffd76a;color:#fff1c2;background:linear-gradient(90deg,rgba(255,215,106,.2),rgba(81,207,102,.2))}
+  .anat button:hover{filter:brightness(1.25)}
+  .anat .meta{flex:1;min-width:150px}
+  .ov{position:fixed;inset:0;z-index:50;background:rgba(5,16,28,.78);overflow:auto;padding:10px}
+  .ovin{max-width:760px;margin:0 auto;background:linear-gradient(170deg,#12304d,#1b4d72);border:1px solid var(--line);border-radius:16px;padding:10px 12px 14px}
+  .ovtabs{display:flex;gap:4px}
+  .ovtabs button{height:30px;font-size:12.5px;padding:0 10px}
+  .ovtabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#0f3325;font-weight:700}
+  .figs{display:flex;gap:8px;justify-content:center}
+  .figs figure{margin:0;flex:1 1 0;max-width:270px;background:radial-gradient(70% 60% at 50% 45%,rgba(191,230,251,.16),rgba(0,0,0,.18));border-radius:14px;padding:6px 4px 2px;text-align:center}
+  .figs figure.one{max-width:300px}
+  .figs svg{width:100%;height:auto;display:block}
+  .figs figcaption{font-size:11.5px;color:var(--soft);padding:2px 0 4px}
+  .figs .ms{cursor:pointer;transition:opacity .25s}
+  .figs.dim .ms{opacity:.18} .figs.dim .ms.sel{opacity:1;stroke:#fff;stroke-width:1.6}
+  .figs.dim .bd{opacity:.35}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 6px}
+  .chips button{height:28px;font-size:12.5px;padding:0 9px 0 3px;border-color:var(--c);background:rgba(0,0,0,.2);display:inline-flex;align-items:center;gap:5px}
+  .chips button i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#0d2a44;font-size:11px;font-weight:700}
+  .chips button.sel{background:var(--c);color:#0d2a44;font-weight:700} .chips button.sel i{background:#0d2a44;color:#fff}
+  .info{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px;line-height:1.6;min-height:44px}
+  .info .ih{border-left:5px solid var(--c);padding-left:8px}
+  .info .ih b{font-size:17px;font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif}
+  .info .ih a{font-size:12px;margin-left:6px}
+  .info p{margin:6px 0}
+  ul.exl{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+  ul.exl li{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;background:rgba(255,255,255,.05);border-radius:10px;padding:4px 6px}
+  ul.exl button{height:28px;font-size:13px;font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif;border-color:var(--green);color:#bdf0d6;background:rgba(143,217,182,.14)}
+  ul.exl span{font-size:11.5px;color:var(--soft)}
+  ul.exl small{grid-column:1/-1;font-size:11.5px;color:#d9eefc;padding:2px 2px 0}
+  @media (max-width:420px){ .figs{gap:4px} .ovin{padding:8px} .ph b{font-size:16px;min-width:0} .ovtabs button{white-space:nowrap;padding-left:7px;padding-right:7px} }
+  @media (max-width:600px), (max-device-width:600px){ .tabs{grid-template-columns:repeat(2,1fr)} table.act{table-layout:auto} .sumrow div{min-width:0;overflow-wrap:anywhere} }
+  .vq{position:fixed;inset:0;z-index:9999;background:rgba(4,14,32,.6);display:flex;align-items:center;justify-content:center;padding:16px}.vqin{background:#123250;color:#eaf6ff;border:1px solid rgba(191,230,251,.45);border-radius:16px;padding:18px 18px 14px;max-width:360px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.5);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}.vqin b{display:block;font-size:20px;margin-bottom:6px;font-family:"LXGW WenKai TC","Kaiti TC","KaiTi",serif}.vqin p{margin:0 0 14px;font-size:16px;line-height:1.6;color:#d9eefc}.vqin div{display:flex;gap:10px}.vqin button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-size:17px;cursor:pointer;border:1px solid rgba(191,230,251,.5);background:rgba(255,255,255,.08);color:#eaf6ff}.vqin button[data-v="1"]{background:#8fd9b6;border-color:#8fd9b6;color:#0f3325;font-weight:700}
+</style>
+<style id="mobileBig">/* 手機大字 */@media (max-width:600px), (max-device-width:600px){
+body{font-size:18.0px}
+h1{font-size:24.0px}
+.sub{font-size:16.0px}
+.vol{font-size:16.0px}
+.top{font-size:16.0px}
+.tabs button{font-size:18.0px}
+.tbtn{font-size:20.0px}
+.tap{font-size:24.0px}
+.res{font-size:18.0px}
+table.nm{font-size:16.0px}
+.gh b{font-size:19.0px}
+.gh button{font-size:16.0px}
+.intro{font-size:17.0px}
+.card b{font-size:17.0px}
+.card span{font-size:15.0px}
+.note{font-size:15.5px}
+.ph b{font-size:22.5px}
+.fr i{font-size:15.0px}
+ol.steps{font-size:18.0px}
+.why{font-size:16.0px}
+.warn{font-size:16.0px}
+.now{font-size:21.0px}
+.meta{font-size:15.5px}
+details.refs summary{font-size:17.5px}
+details.refs ul{font-size:17.0px}
+footer{font-size:15.0px}
+details.tbl summary b{font-size:19.0px}
+.sumrow b{font-size:23.5px}
+.sumrow span{font-size:14.5px}
+.wd{font-size:14.5px}
+.wd i{font-size:13.0px}
+.wk .wkl{font-size:13.5px!important}
+table.act{font-size:16.0px}
+table.act th{font-size:15.0px}
+table.act td:nth-child(3){font-size:15.0px}
+table.act td:nth-child(3) small{font-size:14.5px}
+table.act tr.gr td:nth-child(2){font-size:15.0px}
+.an{font-size:17.0px}
+.tk small{font-size:14.5px}
+.tnote{font-size:15.0px}
+.tnote button{font-size:15.0px}
+@media (max-width: 420px){table.act{font-size:15.5px}}
+@media (max-width: 420px){.an{font-size:16.0px}}
+@media (max-width: 420px){.tabs button{font-size:16.0px}}
+.ovtabs button{font-size:16.0px}
+.figs figcaption{font-size:15.0px}
+.chips button{font-size:16.0px}
+.chips button i{font-size:14.5px}
+.info{font-size:17.5px}
+.info .ih b{font-size:20.0px}
+.info .ih a{font-size:15.5px}
+ul.exl button{font-size:17.0px}
+ul.exl span{font-size:15.0px}
+ul.exl small{font-size:15.0px}
+@media (max-width: 420px){.ph b{font-size:19.0px}}
+}</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header><h1>我要伸展</h1><span class="sub" id="sub"></span></header>
+  <div class="anat"><button id="mBtn">🎨 肌肉圖</button><button id="jBtn">🦴 關節圖</button><span class="meta">彩色人體圖：看看下面的動作用到哪些肌肉和關節</span></div>
+  <div class="tabs" id="tabs"><button data-s="warm">熱身及緩和</button><button data-s="sit">坐姿伸展</button><button data-s="stand">站立運動</button><button data-s="test">長者測試</button></div>
+  <div class="top">
+    <label><input type="checkbox" id="cue" checked> 提示音</label>
+    <label><input type="checkbox" id="voice"> 朗讀</label>
+    <select id="lang" aria-label="朗讀語言" hidden><option value="zh-HK">粵語</option><option value="zh-CN">國語</option><option value="en-GB">English（英式）</option><option value="en-US">English（美式）</option></select>
+    <button class="all" id="all">▶ 全套跟做</button>
+  </div>
+  <div id="view"></div>
+  <p class="note" id="note"></p>
+  <footer>參考資料來自英國 NHS、美國疾病控制及預防中心（CDC）、香港勞工處、醫院管理局等，見每項的「參考資料」 · © Peter Lam 2026 · 版本 12-05d</footer>
+</div>
+<script>
+(function(){
+  try{ if(window.top!==window) document.body.classList.add('embedded') }catch(e){ document.body.classList.add('embedded') }   // inside the clock, the clock shows the title
+  /* ---------- the seated figure (front view), drawn in SVG ---------- */
+  var BASE={head:0,turn:0,sh:0,shL:[38,48],shR:[62,48],armL:[[34,66],[40,80]],armR:[[66,66],[60,80]],legL:null,legR:null,fist:false,face:''};
+  function P(o){ var p={}; for(var k in BASE) p[k]=BASE[k]; for(var k2 in o) p[k2]=o[k2]; return p }
+  function pt(a){ return a[0]+','+a[1] }
+  function figure(o,extra,mirror){
+    var p=P(o||{}), sL=[p.shL[0],p.shL[1]+p.sh], sR=[p.shR[0],p.shR[1]+p.sh], mid=[(sL[0]+sR[0])/2,(sL[1]+sR[1])/2];
+    var hc=[mid[0],mid[1]-16], neck=[mid[0],mid[1]-6];
+    var s='';
+    // chair
+    s+='<rect x="34" y="38" width="32" height="46" rx="4" fill="rgba(191,230,251,.08)" stroke="rgba(191,230,251,.25)"/>';
+    s+='<path d="M28 84H72M31 84V114M69 84V114" stroke="rgba(191,230,251,.45)" stroke-width="3" stroke-linecap="round" fill="none"/>';
+    // legs
+    var lL=p.legL||[[44,82],[41,94],[41,112],[35,112]], lR=p.legR||[[56,82],[59,94],[59,112],[65,112]];
+    s+='<polyline points="'+lL.map(pt).join(' ')+'" class="lb"/><polyline points="'+lR.map(pt).join(' ')+'" class="lb"/>';
+    // torso
+    s+='<path d="M'+pt(sL)+'L'+pt(sR)+'M'+pt(mid)+'L50,82M44,82H56" class="lb"/>';
+    // arms
+    s+='<polyline points="'+[sL].concat(p.armL).map(pt).join(' ')+'" class="lb"/><polyline points="'+[sR].concat(p.armR).map(pt).join(' ')+'" class="lb"/>';
+    if(p.fist) s+='<circle cx="'+p.armL[1][0]+'" cy="'+p.armL[1][1]+'" r="3" class="fist"/><circle cx="'+p.armR[1][0]+'" cy="'+p.armR[1][1]+'" r="3" class="fist"/>';
+    // head
+    s+='<g transform="rotate('+p.head+' '+pt(neck)+')"><path d="M'+pt(neck)+'L'+pt(mid)+'" class="lb"/>'
+      +'<circle cx="'+hc[0]+'" cy="'+hc[1]+'" r="9" class="hd"/>';
+    if(p.face==='tight') s+='<path d="M'+(hc[0]-5)+','+(hc[1]-1)+'h3M'+(hc[0]+2)+','+(hc[1]-1)+'h3M'+(hc[0]-3)+','+(hc[1]+4)+'q3,-2 6,0" class="ft"/>';
+    else s+='<circle cx="'+(hc[0]-3+p.turn)+'" cy="'+(hc[1]-1)+'" r="1.1" class="fd"/><circle cx="'+(hc[0]+3+p.turn)+'" cy="'+(hc[1]-1)+'" r="1.1" class="fd"/>'
+          +'<path d="M'+(hc[0]+p.turn*1.4)+','+(hc[1]+1)+'v2.6" class="ft"/>';
+    s+='</g>';
+    var body = mirror ? '<g transform="translate(100,0) scale(-1,1)">'+s+(extra||'')+'</g>' : s+(extra||'');
+    return '<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      +'<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ffd76a"/></marker></defs>'
+      +'<style>.lb{fill:none;stroke:#eaf6ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.hd{fill:#16405f;stroke:#eaf6ff;stroke-width:2.4}'
+      +'.fd{fill:#eaf6ff}.ft{fill:none;stroke:#eaf6ff;stroke-width:1.3;stroke-linecap:round}.fist{fill:#eaf6ff}'
+      +'.ar{fill:none;stroke:#ffd76a;stroke-width:2;stroke-linecap:round;marker-end:url(#ah)}.mu{fill:none;stroke:#8fd9b6;stroke-width:4;stroke-linecap:round;opacity:.75}</style>'
+      +body+'</svg>';
+  }
+  function arc(d){ return '<path d="'+d+'" class="ar"/>' }
+  function eyesArt(far){
+    var s='<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ffd76a"/></marker></defs>';
+    // eye
+    s+='<path d="M8,60 Q22,46 36,60 Q22,74 8,60Z" fill="none" stroke="#eaf6ff" stroke-width="2.4"/><circle cx="'+(far?25:21)+'" cy="60" r="4.5" fill="#eaf6ff"/>';
+    if(!far){ s+='<rect x="50" y="44" width="34" height="24" rx="2" fill="none" stroke="#eaf6ff" stroke-width="2.4"/><path d="M60,74H74M67,68V74" stroke="#eaf6ff" stroke-width="2.4"/>'
+      +'<circle cx="67" cy="94" r="10" fill="none" stroke="#ffd76a" stroke-width="2"/><path d="M67,88V94L71,97" stroke="#ffd76a" stroke-width="2" fill="none"/>'
+      +'<text x="67" y="20" text-anchor="middle" font-size="10" fill="#eaf6ff">每 20 分鐘</text>'; }
+    else{ s+='<path d="M40,60H80" stroke="#ffd76a" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah2)"/>'
+      +'<path d="M88,72L82,58H94Z M88,50L80,66H96Z" fill="#8fd9b6"/><path d="M88,72V82" stroke="#c9a46b" stroke-width="3"/>'
+      +'<text x="60" y="20" text-anchor="middle" font-size="10" fill="#eaf6ff">望 6 米外</text><text x="60" y="104" text-anchor="middle" font-size="10" fill="#ffd76a">20 秒，眨眨眼</text>'; }
+    return s+'</svg>';
+  }
+
+  /* ---------- exercises: frames, steps, guided sequence (zh, en, seconds, frame), references ---------- */
+  var NHS_SIT=['https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/','英國 NHS：坐姿運動（英文，有圖）'];
+  var NHS_FLEX=['https://www.nhs.uk/live-well/exercise/flexibility-exercises/','英國 NHS：柔軟度運動（英文，有圖）'];
+  var LD_MESW=['https://www.labour.gov.hk/tc/public/pdf/oh/MESW.pdf','香港勞工處：工作間伸展運動（中文 PDF）'];
+  var LD_NECK=['https://www.labour.gov.hk/tc/public/pdf/oh/NeckPain.pdf','香港勞工處：《工作與頸背痛》（中文 PDF）'];
+  var HA_NECK=['https://www3.ha.org.hk/kwh/main/files/pdf/PHYS_NeckCare&Exercise.pdf','醫院管理局 九龍醫院物理治療部：頸部護理及運動（中文 PDF）'];
+  var CUHK=['https://webarchive.lib.cuhk.edu.hk/20220831112510mp_/http:/www.cuhk.edu.hk/healthpromotion/ha/ha10.pdf','香港中文大學 健康促進：辦公室簡易運動（中文 PDF，存檔）'];
+  var W_STRETCH=['https://en.wikipedia.org/wiki/Stretching','維基百科：Stretching 伸展（英文）'];
+  var EX=[
+    {id:'turn', name:'頸部轉動', short:'向左右慢慢轉頭', frames:[[figure({}),'A 坐直望前'],[figure({turn:3.5},arc('M38,14 Q50,6 62,14')),'B 轉向左'],[figure({turn:-3.5},arc('M62,14 Q50,6 38,14')),'C 轉向右']],
+     steps:['坐直，肩膀放鬆，眼望前方。','慢慢把頭轉向左肩，到感覺舒服的位置，保持 5 秒，回到正中。','再轉向右邊。每邊做 3 次。'],
+     why:'改善頸部的活動幅度和靈活度。', reps:3,
+     seq:[['頭慢慢轉向左邊，保持','Turn your head slowly to the left, and hold',5,1],['回到正中','Back to the centre',3,0],['轉向右邊，保持','Now turn to the right, and hold',5,2],['回到正中','Back to the centre',3,0]],
+     refs:[NHS_FLEX,NHS_SIT,CUHK,HA_NECK]},
+    {id:'tilt', name:'頸部側伸', short:'按住肩膀，頭側向另一邊', frames:[[figure({armR:[[56,60],[40,49]]},'',true),'A 右手按住左肩'],[figure({head:16,armR:[[56,60],[40,49]]},'<path d="M42,34 Q36,40 38,47" class="mu"/>'+arc('M54,14 Q62,16 66,24'),true),'B 頭側向右'],[figure({head:16,armR:[[56,60],[40,49]]},'<path d="M42,34 Q36,40 38,47" class="mu"/>'+arc('M54,14 Q62,16 66,24')),'C 換邊']],
+     steps:['坐直望前，用右手輕按左肩。','慢慢把頭側向右邊，左邊頸側會感到伸展，保持約 10 秒。','回正，換左手按右肩，頭側向左。'],
+     why:'放鬆繃緊的頸側肌肉。', reps:2,
+     seq:[['右手按住左肩，頭慢慢側向右，保持','Hold your left shoulder down with your right hand, and tilt your head to the right',10,1],['慢慢回正','Slowly back to the centre',3,0],['換手，頭側向左，保持','Change hands, and tilt your head to the left',10,2],['慢慢回正','Slowly back to the centre',3,0]],
+     refs:[NHS_FLEX,HA_NECK,LD_NECK]},
+    {id:'roll', name:'肩膀繞圈', short:'雙肩向後、向前打圈', frames:[[figure({},arc('M33,52 A6,6 0 1 1 41,42')+arc('M67,52 A6,6 0 1 0 59,42')),'A 向後打圈'],[figure({sh:-5},arc('M41,38 A6,6 0 1 0 33,48')+arc('M59,38 A6,6 0 1 1 67,48')),'B 向前打圈']],
+     steps:['坐直，手臂自然垂下。','雙肩慢慢向後打圈十次。','再向前打圈十次。'],
+     why:'舒緩肩頸的繃緊，常用於長時間用電腦之後。', reps:1,
+     seq:[['雙肩慢慢向後打圈，十次','Roll your shoulders slowly backwards, ten times',15,0],['再向前打圈，十次','Now roll them forwards, ten times',15,1]],
+     refs:[LD_NECK,LD_MESW]},
+    {id:'chest', name:'擴胸', short:'雙臂向兩側伸，挺胸', frames:[[figure({}),'A 坐離椅背'],[figure({sh:-2,armL:[[28,60],[20,74]],armR:[[72,60],[80,74]]},arc('M16,66 Q12,60 16,54')+arc('M84,66 Q88,60 84,54')+'<path d="M44,56 Q50,52 56,56" class="mu"/>'),'B 挺胸保持']],
+     steps:['坐直並離開椅背，肩膀向後向下。','雙臂向兩側伸出。','輕輕把胸口向前向上挺，胸前感到伸展，保持 5 至 10 秒。做 5 次。'],
+     why:'改善姿勢，抵消長時間向前彎的坐姿。', reps:5,
+     seq:[['雙臂向兩側伸，挺胸，保持','Stretch your arms out to the sides, push your chest forward, and hold',8,1],['放鬆','Relax',4,0]],
+     refs:[NHS_SIT,LD_MESW]},
+    {id:'twist', name:'上身轉體', short:'雙手交叉，上身轉向一邊', frames:[[figure({armL:[[46,60],[60,47]],armR:[[54,62],[40,47]]}),'A 雙手交叉搭肩'],[figure({turn:-3,shL:[41,48],shR:[60,49],armL:[[47,60],[58,47]],armR:[[54,61],[43,47]]},arc('M64,58 Q50,66 34,58'),true),'B 轉向左'],[figure({turn:-3,shL:[41,48],shR:[60,49],armL:[[47,60],[58,47]],armR:[[54,61],[43,47]]},arc('M64,58 Q50,66 34,58')),'C 轉向右']],
+     steps:['坐直，雙腳平放地上，雙臂交叉，雙手搭在對面肩膀。','臀部不動，上身轉向左邊，到舒服的位置，保持 5 秒。','回正，再轉向右邊。每邊做 3 次。'],
+     why:'保持上背的柔軟度。', reps:3,
+     seq:[['臀部不動，上身轉向左，保持','Keep your hips still, turn your upper body to the left, and hold',5,1],['回到正中','Back to the centre',3,0],['轉向右，保持','Turn to the right, and hold',5,2],['回到正中','Back to the centre',3,0]],
+     refs:[NHS_SIT,LD_MESW]},
+    {id:'reach', name:'雙手上推', short:'十指互扣，掌心向上推', frames:[[figure({armL:[[40,62],[50,60]],armR:[[60,62],[50,60]]}),'A 十指互扣'],[figure({armL:[[42,28],[49,10]],armR:[[58,28],[51,10]]},arc('M50,24 V4')+'<path d="M40,30 V50 M60,30 V50" class="mu"/>'),'B 掌心向上推']],
+     steps:['坐直，雙手十指互扣。','手臂伸直，把掌心向上推，保持 10 至 15 秒。','放下放鬆，做 3 次。'],
+     why:'伸展肩膀和手臂，鬆一鬆上背。', reps:3,
+     seq:[['十指互扣，掌心向上推，保持','Interlace your fingers, and push your palms up towards the ceiling. Hold',12,1],['放下，放鬆','Lower your arms and relax',5,0]],
+     refs:[CUHK,LD_MESW]},
+    {id:'cross', name:'手肘拉肩', short:'手臂橫過胸前，拉向肩膀', frames:[[figure({}),'A 坐直'],[figure({armR:[[48,55],[33,52]],armL:[[36,64],[47,56]]},arc('M30,44 Q26,48 30,52')+'<path d="M64,50 Q66,56 62,60" class="mu"/>'),'B 拉向右肩'],[figure({armR:[[48,55],[33,52]],armL:[[36,64],[47,56]]},arc('M30,44 Q26,48 30,52')+'<path d="M64,50 Q66,56 62,60" class="mu"/>',true),'C 換邊']],
+     steps:['左手放在右肩上。','右手放在左手肘，輕輕把手肘拉向右肩，保持 5 秒，放鬆。','換邊再做。每邊做 3 次。'],
+     why:'伸展肩膀後方和上背。', reps:3,
+     seq:[['左手搭右肩，右手把左手肘拉向右肩，保持','Put your left hand on your right shoulder, and gently pull the elbow across. Hold',5,1],['放鬆','Relax',3,0],['換邊，保持','Change sides, and hold',5,2],['放鬆','Relax',3,0]],
+     refs:[LD_MESW]},
+    {id:'ankle', name:'足踝打圈', short:'提起一腳，腳掌打圈', frames:[[figure({}),'A 坐穩'],[figure({legL:[[44,82],[38,90],[32,98],[26,96]]},arc('M20,104 A7,7 0 1 1 30,106')),'B 腳掌打圈'],[figure({legL:[[44,82],[38,90],[32,98],[26,96]]},arc('M20,104 A7,7 0 1 1 30,106'),true),'C 換腳']],
+     steps:['坐穩，提起一條腿。','腳掌向外打圈十次，再向內打圈十次。','換腳再做。'],
+     why:'促進下肢血液循環，久坐時特別有用。', reps:1,
+     seq:[['提起右腳，腳掌向外打圈，十次','Lift your right foot, and circle it outwards, ten times',12,1],['向內打圈，十次','Now circle it inwards, ten times',12,1],['換左腳，向外打圈','Change to your left foot, and circle outwards',12,2],['向內打圈','Now circle inwards',12,2]],
+     refs:[CUHK,LD_MESW]},
+    {id:'eyes', name:'20-20-20 護眼', short:'每 20 分鐘望遠 20 秒', frames:[[eyesArt(false),'A 用電腦 20 分鐘'],[eyesArt(true),'B 望 6 米外 20 秒']],
+     steps:['用電腦或手機每 20 分鐘，','望向約 20 呎（6 米）外的地方 20 秒。','同時記得眨眼，讓眼睛保持濕潤。'],
+     why:'看屏幕時眨眼次數減少，容易眼乾、眼累。望向遠處可讓眼睛放鬆。美國眼科學會建議這個方法，但相關研究仍然有限。', reps:1,
+     seq:[['望向 6 米外的遠處，眨眨眼','Look at something about six metres away, and blink',20,1]],
+     refs:[['https://aao.org/newsroom/news-releases/detail/protect-your-eyes-from-too-much-screen-time','美國眼科學會：避免眼乾眼累（英文）'],['https://en.wikipedia.org/wiki/Computer_vision_syndrome','維基百科：Computer vision syndrome 電腦視覺綜合症（英文）']]},
+    {id:'pmr', name:'收緊再放鬆', short:'握拳聳肩，再一下子放鬆', frames:[[figure({sh:-6,fist:true,face:'tight'},'<text x="50" y="118" text-anchor="middle" font-size="9" fill="#ffd76a">收緊 5 秒</text>'),'A 收緊'],[figure({},'<text x="50" y="118" text-anchor="middle" font-size="9" fill="#8fd9b6">放鬆 10 秒</text>'),'B 放鬆']],
+     steps:['雙手握拳、雙肩聳起、面部皺起，收緊約 5 秒。','一下子全部放鬆，留意放鬆的感覺約 10 秒。','做 3 次。這是「漸進式肌肉放鬆法」的簡短版。'],
+     why:'由美國醫生 Edmund Jacobson 在 1920 年代提出：先收緊再放鬆，讓身體分辨緊張與放鬆的分別。疼痛或受傷的部位可略過。', reps:3,
+     seq:[['雙手握拳、聳肩、皺起面，收緊','Make fists, lift your shoulders, and scrunch your face. Hold the tension',5,0],['一下子放鬆，感受放鬆的感覺','Let go all at once, and notice the feeling of relaxation',10,1]],
+     refs:[['https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/progressive-muscle-relaxation','NHS inform（蘇格蘭）：漸進式肌肉放鬆（英文）'],['https://www.va.gov/WHOLEHEALTHLIBRARY/tools/progressive-muscle-relaxation.asp','美國退伍軍人事務部：漸進式肌肉放鬆（英文）'],['https://en.wikipedia.org/wiki/Progressive_muscle_relaxation','維基百科：Progressive muscle relaxation（英文）']]}
+  ];
+
+
+  /* ---------- side-view / free stick figure for the standing exercises and tests ---------- */
+  var STYLE='<style>.lb{fill:none;stroke:#eaf6ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.lf{fill:none;stroke:#eaf6ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.45}'
+    +'.hd{fill:#16405f;stroke:#eaf6ff;stroke-width:2.4}.pr{fill:none;stroke:rgba(191,230,251,.5);stroke-width:3;stroke-linecap:round}.fl{stroke:rgba(191,230,251,.3);stroke-width:2}'
+    +'.ar{fill:none;stroke:#ffd76a;stroke-width:2;stroke-linecap:round;marker-end:url(#ah)}.mu{fill:none;stroke:#8fd9b6;stroke-width:4;stroke-linecap:round;opacity:.75}'
+    +'.ft{fill:rgba(191,230,251,.15);stroke:#eaf6ff;stroke-width:1.8}.fo{fill:none;stroke:#eaf6ff;stroke-width:1.5;stroke-dasharray:3 3;opacity:.6}.tx{font-size:9px;fill:#eaf6ff}.tg{font-size:9px;fill:#ffd76a}</style>';
+  function svgWrap(inner){ return '<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ffd76a"/></marker></defs>'+STYLE+inner+'</svg>' }
+  function L(a){ return a.map(pt).join(' ') }
+  // p: head, sh, hip, kn, ft, (far) kn2, ft2, el, hd(hand), el2, hd2 — far limbs drawn faint
+  function stick(p,props,extra,mirror){
+    var s=(props||'')+'<path d="M4,114H96" class="fl"/>';
+    if(p.kn2) s+='<polyline points="'+L([p.hip,p.kn2,p.ft2])+'" class="lf"/>';
+    if(p.el2) s+='<polyline points="'+L([p.sh,p.el2,p.hd2])+'" class="lf"/>';
+    s+='<polyline points="'+L([p.hip,p.kn,p.ft])+'" class="lb"/>'+(p.toe?'<path d="M'+pt(p.ft)+'L'+pt(p.toe)+'" class="lb"/>':'');
+    s+='<path d="M'+pt(p.sh)+'L'+pt(p.hip)+'" class="lb"/>';
+    if(p.el) s+='<polyline points="'+L([p.sh,p.el,p.hd])+'" class="lb"/>';
+    s+='<circle cx="'+p.head[0]+'" cy="'+p.head[1]+'" r="8" class="hd"/>';
+    s+=(extra||'');
+    return svgWrap(mirror?'<g transform="translate(100,0) scale(-1,1)">'+s+'</g>':s);
+  }
+  var CH_SIDE='<path d="M28,50V112M28,80H54M52,80V112" class="pr"/>';             // chair seen from the side, figure faces right
+  var CH_SUP='<path d="M78,48V112M78,80H96M94,80V112" class="pr"/>';              // chair back in front, used for support
+  var WALL='<path d="M86,10V114" class="pr" style="stroke-width:5"/>';
+  var STEP='<rect x="58" y="98" width="34" height="16" rx="2" class="pr" style="fill:rgba(191,230,251,.1)"/>';
+  var UP={head:[50,18],sh:[50,30],hip:[50,62],kn:[51,87],ft:[50,112],toe:[57,112],kn2:[49,87],ft2:[48,112],el:[52,46],hd:[56,60],el2:[48,46],hd2:[50,60]};
+  function U(o){ var p={}; for(var k in UP) p[k]=UP[k]; for(var k2 in o) p[k2]=o[k2]; return p }
+  function foot(x,y,flip,dash,k){ var sc=(flip?-1:1)*(k||1.8), sy=(k||1.8);
+    return '<g transform="translate('+x+','+y+') scale('+sc+','+sy+')"><path d="M0,-11 C5,-11 6,-5 4.5,1 C3.5,7 2.5,11 0,11 C-2.5,11 -3.5,7 -4,1 C-5,-5 -5,-11 0,-11Z" class="'+(dash?'fo':'ft')+'"/></g>' }
+  function feetArt(list,label,extra){ var s=''; list.forEach(function(f){ s+=foot(f[0],f[1],f[2],f[3],f[4]) }); return svgWrap(s+(label?'<text x="50" y="112" text-anchor="middle" class="tx">'+label+'</text>':'')+(extra||'')) }
+
+  var NHS_STR=['https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/strength-exercises/','英國 NHS：肌力運動（英文，有圖）'];
+  var NHS_BAL=['https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/balance-exercises/','英國 NHS：平衡運動（英文，有圖）'];
+  var HSE_STR=['https://www2.hse.ie/living-well/exercise/exercise-at-home/strength-exercises','愛爾蘭衞生服務署 HSE：肌力運動（英文）'];
+  var HSE_BAL=['https://www2.hse.ie/wellbeing/exercising-indoors/balance-exercises.html','愛爾蘭衞生服務署 HSE：平衡運動（英文）'];
+  var BHF_BAL=['https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/balance-exercises','英國心臟基金會：平衡運動（英文）'];
+  var STAND=[
+    {id:'sts', name:'坐站練習', short:'不用手，慢慢由坐到站',
+     frames:[[stick({head:[48,34],sh:[46,48],hip:[42,78],kn:[64,80],ft:[64,110],toe:[70,110],kn2:[62,80],ft2:[61,110],el:[52,62],hd:[60,70]},CH_SIDE),'A 坐在椅邊'],
+             [stick({head:[66,34],sh:[60,46],hip:[48,72],kn:[64,84],ft:[64,110],toe:[70,110],kn2:[62,84],ft2:[61,110],el:[66,60],hd:[72,66]},CH_SIDE,'<path d="M74,54 Q82,40 74,26" class="ar"/>'),'B 前傾，用腿力站起'],
+             [stick(U({head:[56,18],sh:[56,30],hip:[56,62],kn:[57,87],ft:[56,112],toe:[63,112],kn2:[55,87],ft2:[54,112],el:[58,46],hd:[60,60],el2:[54,46],hd2:[56,60]}),CH_SIDE),'C 站直']],
+     steps:['坐在椅邊，雙腳與臀部同寬，身體稍向前傾。','用腿力（不用手）慢慢站起來，眼望前方，不要望地。','站直後慢慢坐下。做 5 次，愈慢愈好。'],
+     why:'鍛鍊大腿和臀部肌肉，令起身、上落樓梯更容易。椅子應穩固、沒有轆，最好靠牆放。', reps:5,
+     seq:[['身體稍向前傾','Lean forward slightly',2,1],['用腿力慢慢站起來','Stand up slowly, using your legs',3,2],['慢慢坐下','Slowly sit back down',4,0]],
+     refs:[NHS_STR,HSE_STR]},
+    {id:'squat', name:'扶椅半蹲', short:'扶着椅背，微微屈膝',
+     frames:[[stick(U({el:[62,40],hd:[78,48],el2:[60,42],hd2:[78,50]}),CH_SUP),'A 扶椅站直'],
+             [stick({head:[54,30],sh:[52,42],hip:[42,70],kn:[56,88],ft:[50,112],toe:[57,112],kn2:[54,88],ft2:[48,112],el:[64,48],hd:[78,50],el2:[62,50],hd2:[78,52]},CH_SUP,'<path d="M36,56 V74" class="ar"/>'),'B 微微屈膝']],
+     steps:['雙手扶着椅背，雙腳與臀部同寬。','背部挺直，微微屈膝，好像要坐下一樣，不用蹲得深。','慢慢站直。做 8 次。'],
+     why:'鍛鍊大腿肌肉，幫助站立和行走時更穩。', reps:8,
+     seq:[['微微屈膝','Bend your knees slightly',3,1],['慢慢站直','Slowly straighten up',3,0]],
+     refs:[NHS_STR,HSE_STR]},
+    {id:'calf', name:'扶椅踮腳', short:'慢慢踮起腳跟',
+     frames:[[stick(U({el:[62,40],hd:[78,48],el2:[60,42],hd2:[78,50]}),CH_SUP),'A 扶椅站直'],
+             [stick(U({head:[50,12],sh:[50,24],hip:[50,56],kn:[51,81],ft:[52,104],toe:[57,112],kn2:[49,81],ft2:[50,104],el:[62,36],hd:[78,44],el2:[60,38],hd2:[78,46]}),CH_SUP,'<path d="M40,30 V12" class="ar"/><path d="M50,108 Q51,100 52,104" class="mu"/>'),'B 踮起腳跟']],
+     steps:['雙手扶着椅背。','慢慢把兩邊腳跟提起，到舒服的高度。','再慢慢放下。做 5 次。'],
+     why:'鍛鍊小腿，有助平衡和步行。', reps:5,
+     seq:[['慢慢踮起腳跟','Slowly lift your heels',3,1],['慢慢放下','Slowly lower them',3,0]],
+     refs:[NHS_STR,BHF_BAL]},
+    {id:'wall', name:'推牆', short:'雙手按牆，屈肘再推回',
+     frames:[[stick({head:[44,18],sh:[44,30],hip:[44,62],kn:[45,87],ft:[44,112],toe:[51,112],kn2:[43,87],ft2:[42,112],el:[64,34],hd:[84,38],el2:[62,36],hd2:[84,40]},WALL),'A 手臂長度離牆'],
+             [stick({head:[66,22],sh:[60,32],hip:[50,62],kn:[47,87],ft:[44,112],toe:[51,112],kn2:[46,87],ft2:[42,112],el:[70,48],hd:[84,38],el2:[68,50],hd2:[84,40]},WALL,'<path d="M58,18 L72,14" class="ar"/>'),'B 屈肘靠近牆']],
+     steps:['站在離牆一隻手臂的距離，雙手平按牆上，與胸同高，手指向上。','屈手肘，讓胸口慢慢靠近牆。','再慢慢推回原位。做 5 次。'],
+     why:'鍛鍊手臂、肩膀和胸部，比掌上壓輕鬆得多。', reps:5,
+     seq:[['屈手肘，胸口靠近牆','Bend your elbows and bring your chest towards the wall',3,1],['推回原位','Push back to the start',3,0]],
+     refs:[NHS_STR]},
+    {id:'sidestep', name:'橫行', short:'雙膝微曲，慢慢向側行',
+     frames:[[stick({head:[50,18],sh:[50,30],hip:[50,62],kn:[46,87],ft:[45,112],kn2:[54,87],ft2:[55,112],el:[40,46],hd:[38,60],el2:[60,46],hd2:[62,60]},''),'A 雙腳併攏'],
+             [stick({head:[54,18],sh:[54,30],hip:[54,62],kn:[46,87],ft:[40,112],kn2:[62,87],ft2:[70,112],el:[44,46],hd:[42,60],el2:[64,46],hd2:[66,60]},'','<path d="M60,104 H84" class="ar"/>'),'B 一腳先向側踏'],
+             [stick({head:[54,18],sh:[54,30],hip:[54,62],kn:[46,87],ft:[40,112],kn2:[62,87],ft2:[70,112],el:[44,46],hd:[42,60],el2:[64,46],hd2:[66,60]},'','<path d="M60,104 H84" class="ar"/>',true),'C 向另一邊']],
+     steps:['雙腳併攏站好，膝頭微曲。','慢慢向側踏出一隻腳，另一隻腳跟上併攏，臀部不要下沉。','向每邊各行 10 步。可在牆邊或枱邊做，需要時扶一扶。'],
+     why:'訓練左右方向的平衡，日常閃避和轉身時更穩。', reps:1,
+     seq:[['向右橫行，十步','Step sideways to the right, ten steps',20,1],['向左橫行，十步','Now ten steps to the left',20,2]],
+     refs:[NHS_BAL,HSE_BAL]},
+    {id:'heeltoe', name:'腳跟貼腳尖行', short:'像行鋼線一樣向前行',
+     frames:[[feetArt([[47,78,true],[53,38,false]],'腳跟貼着另一腳腳尖'),'A 起步'],
+             [feetArt([[47,96,true,false,1.25],[53,68,false,false,1.25],[47,40,true,false,1.25],[53,12,false,false,1.25]],'',' <path d="M78,100 V16" class="ar"/>'),'B 一步接一步']],
+     steps:['站直，把右腳腳跟放在左腳腳尖正前方。','再把左腳腳跟放在右腳腳尖前，一步接一步向前行。','眼望前方，最少行 5 步。可沿牆或枱邊做，需要時扶一扶。'],
+     why:'訓練步行時的平衡，在狹窄的地方行走更穩。', reps:1,
+     seq:[['腳跟貼腳尖向前行，眼望前方','Walk heel to toe, looking straight ahead',25,1]],
+     refs:[NHS_BAL,HSE_BAL]},
+    {id:'oneleg', name:'單腳站', short:'手指輕按牆，提起一腳',
+     frames:[[stick({head:[52,18],sh:[52,30],hip:[52,62],kn:[53,87],ft:[52,112],toe:[59,112],kn2:[51,87],ft2:[50,112],el:[68,36],hd:[84,40],el2:[66,38],hd2:[84,42]},WALL),'A 面向牆站好'],
+             [stick({head:[52,18],sh:[52,30],hip:[52,62],kn:[53,87],ft:[52,112],toe:[59,112],kn2:[64,80],ft2:[58,100],el:[68,36],hd:[84,40],el2:[66,38],hd2:[84,42]},WALL,'<path d="M70,96 Q72,86 68,78" class="ar"/>'),'B 提起一腳'],
+             [stick({head:[52,18],sh:[52,30],hip:[52,62],kn:[53,87],ft:[52,112],toe:[59,112],kn2:[64,80],ft2:[58,100],el:[68,36],hd:[84,40],el2:[66,38],hd2:[84,42]},WALL,'<path d="M70,96 Q72,86 68,78" class="ar"/>',true),'C 換腳']],
+     steps:['面向牆站好，雙手向前伸，手指輕按牆。','提起一隻腳，保持臀部水平，站立的腳膝頭微曲，保持約 10 秒。','放下，換另一隻腳。'],
+     why:'訓練單腳承重的平衡，例如上樓梯、穿褲時都需要。', reps:2,
+     seq:[['提起左腳，保持','Lift your left leg, and hold',10,1],['放下','Lower it',3,0],['提起右腳，保持','Now lift your right leg, and hold',10,2],['放下','Lower it',3,0]],
+     refs:[NHS_BAL,HSE_BAL,BHF_BAL]},
+    {id:'stepup', name:'踏階', short:'扶着扶手，踏上踏下',
+     frames:[[stick(U({head:[42,18],sh:[42,30],hip:[42,62],kn:[43,87],ft:[42,112],toe:[49,112],kn2:[41,87],ft2:[40,112]}),STEP),'A 站在梯級前'],
+             [stick({head:[50,14],sh:[50,26],hip:[48,58],kn:[62,72],ft:[64,98],toe:[71,98],kn2:[45,84],ft2:[42,112],el:[52,42],hd:[56,56],el2:[48,42],hd2:[50,56]},STEP,'<path d="M50,96 Q56,84 62,90" class="ar"/>'),'B 一腳踏上'],
+             [stick({head:[70,6],sh:[70,18],hip:[70,50],kn:[71,74],ft:[70,98],toe:[77,98],kn2:[69,74],ft2:[68,98],el:[72,34],hd:[76,48],el2:[68,34],hd2:[70,48]},STEP),'C 另一腳跟上']],
+     steps:['用一級梯級，最好有扶手或靠近牆。','右腳踏上，左腳跟上，再踏下回原位。','慢慢、有控制地做，每隻腳最多做 5 次。'],
+     why:'鍛鍊腿力和平衡，有助上落樓梯。', reps:5,
+     seq:[['一腳踏上','Step up with one leg',2,1],['另一腳跟上','Bring the other leg up',2,2],['慢慢踏下回原位','Step down slowly',3,0]],
+     refs:[NHS_BAL,HSE_BAL]}
+  ];
+
+  var CDC_CS=['https://stacks.cdc.gov/view/cdc/157303/cdc_157303_DS1.pdf','美國 CDC STEADI：30 秒坐站測試（英文 PDF）'];
+  var CDC_TUG=['https://www.cdc.gov/steadi/pdf/steadi-assessment-tug-508.pdf','美國 CDC STEADI：起立行走計時測試（英文 PDF）'];
+  var CDC_4S=['https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf','美國 CDC STEADI：四階段平衡測試（英文 PDF）'];
+  var MEDLINE=['https://medlineplus.gov/lab-tests/fall-risk-assessment','美國國家醫學圖書館 MedlinePlus：跌倒風險評估（英文）'];
+  var NORM=[['60-64',14,12],['65-69',12,11],['70-74',12,10],['75-79',11,10],['80-84',10,9],['85-89',8,8],['90-94',7,4]];
+  var TESTS=[
+    {id:'cst', name:'30 秒坐站測試', short:'30 秒內可以站起幾次', test:'chair',
+     frames:[[stick({head:[48,34],sh:[46,48],hip:[42,78],kn:[64,80],ft:[64,110],toe:[70,110],kn2:[62,80],ft2:[61,110],el:[56,56],hd:[48,44]},CH_SIDE),'A 雙手交叉放胸前'],
+             [stick({head:[56,18],sh:[56,30],hip:[56,62],kn:[57,87],ft:[56,112],toe:[63,112],kn2:[55,87],ft2:[54,112],el:[64,40],hd:[56,32]},CH_SIDE,'<path d="M74,80 V34" class="ar"/>'),'B 完全站直再坐下']],
+     steps:['用一張有直椅背、沒有扶手的穩固椅子（座位約 43 厘米高），靠牆放。','坐在椅子中間，雙手在手腕處交叉，按在對側肩膀，雙腳平放，背部挺直。','聽到「開始」，完全站直再坐下，在 30 秒內重複。30 秒到時已站起一半以上，也計一次。如必須用手撐才能站起，便停止，記 0 次。'],
+     why:'測試腿部肌力和耐力。成績低於同齡平均，跌倒風險較高。', 
+     refs:[CDC_CS,MEDLINE,['https://en.wikipedia.org/wiki/Chair_stand_test','維基百科：Chair stand test（英文）']]},
+    {id:'tug', name:'起立行走計時', short:'起身、行 3 米、轉身、坐下', test:'tug',
+     frames:[[svgWrap('<path d="M10,60V100M10,82H26M24,82V100" class="pr"/><circle cx="20" cy="48" r="6" class="hd"/><path d="M20,54V76" class="lb"/>'
+              +'<path d="M30,96 H84" class="fl" style="stroke-dasharray:4 4;stroke:#ffd76a"/><path d="M88,86V106" class="pr" style="stroke:#ffd76a"/><text x="58" y="90" text-anchor="middle" class="tg">3 米</text>'
+              +'<path d="M34,70 H78 Q90,70 90,60 Q90,50 78,50 H38" class="ar"/><text x="50" y="24" text-anchor="middle" class="tx" style="font-size:8px">起身 → 行 3 米 → 轉身</text><text x="50" y="35" text-anchor="middle" class="tx" style="font-size:8px">→ 行回 → 坐下</text>'),'由坐下開始計時，坐回椅子停表']],
+     steps:['穿平日的鞋，有需要可用拐杖或助行器。坐在有扶手的椅子，在前方 3 米地上做一個記號。','聽到「開始」：站起來，用平常步速行到記號，轉身，行回椅子，坐下。','由「開始」計時，坐回椅子後停表。'],
+     why:'測試活動能力。美國 CDC 指出：長者需要 12 秒或以上完成，跌倒風險較高。',
+     refs:[CDC_TUG,MEDLINE,['https://en.wikipedia.org/wiki/Timed_Up_and_Go_test','維基百科：Timed Up and Go test（英文）']]},
+    {id:'bal', name:'四階段平衡測試', short:'四個站姿，每個站 10 秒', test:'balance',
+     frames:[[feetArt([[40,56,true],[60,56,false]],'1 雙腳並排'),'第 1 階段'],[feetArt([[43,66,true],[57,44,false]],'2 半前後腳'),'第 2 階段'],
+             [feetArt([[50,78,true],[50,36,false]],'3 前後腳成直線'),'第 3 階段'],[feetArt([[56,56,false],[34,56,true,true]],'4 單腳站'),'第 4 階段']],
+     steps:['不用拐杖或助行器，眼睛張開。旁人示範每個站姿，並站在旁邊扶住，站穩後才放手，但隨時準備扶住。','四個站姿逐步加難：雙腳並排；一腳的腳弓貼着另一腳的大腳趾；一腳在前，腳跟貼着另一腳腳尖；單腳站。','每個站姿保持 10 秒，腳不移動、不需扶持便進入下一個；做不到便停止。'],
+     why:'測試靜態平衡。美國 CDC 指出：未能保持前後腳成直線（第 3 階段）最少 10 秒的長者，跌倒風險較高。',
+     refs:[CDC_4S,MEDLINE,['https://www.health.harvard.edu/staying-healthy/a-measure-of-balance','哈佛醫學院 Harvard Health：平衡測試（英文）']]}
+  ];
+
+  /* ---------- 熱身及緩和: dynamic warm-up (NHS 6-minute routine) and cool-down stretches ---------- */
+  var NHS_WU=['https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/','英國 NHS：運動前熱身（英文，有片）'];
+  var NHS_CD=['https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/how-to-stretch-after-exercising/','英國 NHS：運動後伸展（英文，有圖）'];
+  var MAYO_WC=['https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/exercise/art-20045517','美國梅奧診所：如何熱身及緩和（英文）'];
+  var AHA_WC=['https://www.heart.org/en/healthy-living/fitness/fitness-basics/warm-up-cool-down','美國心臟協會：熱身與緩和（英文）'];
+  var HSS=['https://www.hss.edu/health-library/move-better/static-dynamic-stretching','美國特種外科醫院 HSS：靜態與動態伸展（英文）'];
+  var CC_DYN=['https://health.clevelandclinic.org/dynamic-stretching-vs-static-stretching','美國克里夫蘭診所：動態與靜態伸展（英文）'];
+  var MAYO_ST=['https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848','美國梅奧診所：基本伸展指南（英文）'];
+  var FRONT={head:[50,18],sh:[50,30],hip:[50,62]};
+  function F(o){ var p={head:[50,18],sh:[50,30],hip:[50,62],kn:[46,87],ft:[45,112],kn2:[54,87],ft2:[55,112],el:[40,46],hd:[38,60],el2:[60,46],hd2:[62,60]}; for(var k in o) p[k]=o[k]; return p }
+  var MARCH_A=F({kn:[42,76],ft:[44,96],el:[40,40],hd:[44,30],el2:[60,48],hd2:[64,60]}), MARCH_B=F({kn2:[58,76],ft2:[56,96],el:[40,48],hd:[36,60],el2:[60,40],hd2:[56,30]});
+  var WARM=[
+    {id:'march', name:'原地踏步', short:'踏步 3 分鐘，雙手擺動',
+     frames:[[stick(MARCH_A),'A 提左膝'],[stick(MARCH_B),'B 提右膝']],
+     steps:['原地踏步，雙手隨步伐上下擺動，手肘屈曲，拳頭放鬆。','可以向前、向後踏步。','持續約 3 分鐘，讓身體慢慢暖起來。'],
+     why:'逐步提高心跳和體溫，讓肌肉和心臟準備好運動。', reps:1,
+     seq:[['原地踏步，雙手隨步伐擺動','March on the spot, swinging your arms',60,0],['繼續踏步，可向前向後走動','Keep marching. You can move forwards and backwards',60,1],['保持步速','Keep going',60,0]],
+     refs:[NHS_WU,MAYO_WC]},
+    {id:'heeldig', name:'腳跟前點', short:'輪流把腳跟點向前方',
+     frames:[[stick(U({})),'A 站好'],[stick({head:[48,18],sh:[48,30],hip:[48,62],kn:[60,86],ft:[72,110],toe:[74,103],kn2:[47,87],ft2:[46,112],el:[56,44],hd:[66,38],el2:[46,46],hd2:[48,58]},'','<path d="M74,98 V90" class="ar"/>'),'B 腳跟點地，腳尖向上']],
+     steps:['輪流把腳跟點向前方地面，腳尖向上。','每點一下，雙手同時向前輕推。','支撐的腳膝頭微曲。目標 60 秒內點 60 下。'],
+     why:'活動足踝和小腿，並繼續提高心跳。', reps:1,
+     seq:[['腳跟輪流向前點地，腳尖向上','Tap alternate heels in front, toes pointing up',60,1]],
+     refs:[NHS_WU]},
+    {id:'kneelift', name:'提膝碰手', short:'提起膝頭碰對側的手',
+     frames:[[stick(F({})),'A 站直'],[stick(F({kn:[46,70],ft:[44,90],el2:[58,56],hd2:[48,68]}),'','<path d="M34,90 V74" class="ar"/>'),'B 膝頭碰對側手']],
+     steps:['站直，收緊腹部，背部挺直。','輪流提起膝頭，碰向對側的手。','支撐的腳膝頭微曲。目標 30 秒內做 30 下。'],
+     why:'活動髖關節和腿部，訓練協調。', reps:1,
+     seq:[['輪流提膝，碰對側的手','Lift alternate knees to touch the opposite hand',30,1]],
+     refs:[NHS_WU]},
+    {id:'shroll', name:'踏步繞肩', short:'邊踏步，雙肩前後打圈',
+     frames:[[stick(MARCH_A,'','<path d="M38,36 A6,6 0 1 1 44,26" class="ar"/><path d="M62,36 A6,6 0 1 0 56,26" class="ar"/>'),'A 向前打圈'],[stick(MARCH_B,'','<path d="M44,26 A6,6 0 1 0 38,36" class="ar"/><path d="M56,26 A6,6 0 1 1 62,36" class="ar"/>'),'B 向後打圈']],
+     steps:['繼續原地踏步，雙手自然垂下。','雙肩向前打圈 5 次，再向後打圈 5 次。','做 2 組。'],
+     why:'活動肩關節，為上身的動作做準備。', reps:2,
+     seq:[['邊踏步，雙肩向前打圈五次','Keep marching, and roll your shoulders forwards five times',10,0],['再向後打圈五次','Now backwards five times',10,1]],
+     refs:[NHS_WU]},
+    {id:'kneebend', name:'微蹲', short:'雙手前伸，微微屈膝',
+     frames:[[stick(U({el:[64,32],hd:[80,32],el2:[62,34],hd2:[78,34]})),'A 雙手前伸'],
+             [stick({head:[52,26],sh:[51,38],hip:[46,68],kn:[56,90],ft:[50,112],toe:[57,112],kn2:[54,90],ft2:[48,112],el:[65,40],hd:[80,40],el2:[63,42],hd2:[78,42]},'','<path d="M36,56 V68" class="ar"/>'),'B 下蹲不超過 10 厘米']],
+     steps:['雙腳與肩同寬，雙手向前伸直。','屈膝下蹲，不超過約 10 厘米。','站直，重複 10 次。'],
+     why:'溫和地活動膝和髖，讓大腿肌肉熱起來。', reps:10,
+     seq:[['微微屈膝，下蹲不超過十厘米','Bend your knees slightly, no more than ten centimetres',2,1],['站直','Come back up',2,0]],
+     refs:[NHS_WU,CC_DYN]}
+  ];
+  var LYING=function(raised,extra){ return stick({head:[16,92],sh:[26,96],hip:[56,96],kn:raised?[62,52]:[70,80],ft:raised?[66,34]:[82,98],kn2:[72,80],ft2:[84,98],el:[42,82],hd:raised?[60,64]:[48,96]},'',extra) };
+  var COOL=[
+    {id:'slowwalk', name:'慢步', short:'慢慢踏步，逐步放慢',
+     frames:[[stick(MARCH_A),'A 慢慢踏步'],[stick(U({})),'B 逐步停下']],
+     steps:['運動後不要突然停下，先慢慢步行或原地踏步。','逐步放慢速度，讓心跳和血壓慢慢回落。','一般約 5 分鐘，這裏先做一分半鐘。'],
+     why:'突然停止運動，心跳和血壓下降太快，可能令人頭暈。', reps:1,
+     seq:[['慢慢原地踏步，逐漸放慢','March slowly on the spot, gradually slowing down',90,0]],
+     refs:[MAYO_WC,AHA_WC]},
+    {id:'calfst', name:'小腿伸展', short:'前腳屈曲，後腳伸直',
+     frames:[[stick(U({})),'A 站好'],[stick({head:[60,22],sh:[57,34],hip:[50,64],kn:[64,86],ft:[66,112],toe:[73,112],kn2:[38,88],ft2:[28,112],el:[66,46],hd:[84,42],el2:[64,48],hd2:[84,44]},WALL,'<path d="M30,108 Q34,96 38,90" class="mu"/>'),'B 後腳腳跟貼地'],
+             [stick({head:[60,22],sh:[57,34],hip:[50,64],kn:[64,86],ft:[66,112],toe:[73,112],kn2:[38,88],ft2:[28,112],el:[66,46],hd:[84,42],el2:[64,48],hd2:[84,44]},WALL,'<path d="M30,108 Q34,96 38,90" class="mu"/>',true),'C 換腳']],
+     steps:['右腳向前踏，膝頭微屈，身體稍向前傾，可扶牆。','左腳在後伸直，腳跟盡量貼地，小腿後方會感到伸展。','保持 15 至 20 秒，換腳。'],
+     why:'放鬆走路和踏步時用得最多的小腿肌肉。', reps:1,
+     seq:[['右腳在前屈膝，左腳在後伸直，腳跟貼地，保持','Right leg forward and bent, left leg straight behind with the heel down. Hold',20,1],['換腳，保持','Change legs, and hold',20,2]],
+     refs:[NHS_CD,MAYO_ST]},
+    {id:'quadst', name:'大腿前側伸展', short:'扶穩，腳跟拉向臀部',
+     frames:[[stick(U({el:[62,40],hd:[78,48]}),CH_SUP),'A 扶穩'],
+             [stick({head:[52,18],sh:[52,30],hip:[52,62],kn:[53,87],ft:[52,112],toe:[59,112],kn2:[50,88],ft2:[36,66],el:[62,40],hd:[78,48],el2:[44,50],hd2:[38,66]},CH_SUP,'<path d="M52,66 Q50,76 50,86" class="mu"/>'),'B 腳跟拉向臀部'],
+             [stick({head:[52,18],sh:[52,30],hip:[52,62],kn:[53,87],ft:[52,112],toe:[59,112],kn2:[50,88],ft2:[36,66],el:[62,40],hd:[78,48],el2:[44,50],hd2:[38,66]},CH_SUP,'<path d="M52,66 Q50,76 50,86" class="mu"/>',true),'C 換腳']],
+     steps:['一手扶穩椅背或牆，站直。','另一手握住同側腳背，把腳跟輕輕拉向臀部，雙膝靠攏，大腿前方會感到伸展。','保持 15 至 20 秒，換腳。平衡不好的話，可側卧在牀上做。'],
+     why:'放鬆大腿前方的肌肉。', reps:1,
+     seq:[['扶穩，握住腳背，把腳跟拉向臀部，保持','Hold on for support. Hold your foot and bring the heel towards your buttock. Hold',20,1],['換腳，保持','Change legs, and hold',20,2]],
+     refs:[NHS_CD,MAYO_ST]},
+    {id:'hamst', name:'大腿後側伸展', short:'仰卧，把一腿拉近',
+     frames:[[LYING(false),'A 仰卧屈膝'],[LYING(true,'<path d="M58,90 Q60,70 62,56" class="mu"/>'),'B 雙手扶膝下，把腿拉近']],
+     steps:['仰卧在地墊或牀上，雙膝屈曲。','提起右腿，雙手扶在膝頭下方，把伸直的腿輕輕拉向自己，左腳仍踏在地上。','保持 15 至 20 秒，換腳。'],
+     why:'放鬆大腿後方的肌肉，這裏繃緊容易影響腰背。', reps:1,
+     seq:[['仰卧，雙手扶右腿膝下，把腿拉近，保持','Lying on your back, hold your right leg below the knee and pull it towards you. Hold',20,1],['換腳，保持','Change legs, and hold',20,1]],
+     refs:[NHS_CD,MAYO_ST]},
+    {id:'innerst', name:'大腿內側伸展', short:'坐下，腳掌相貼',
+     frames:[[stick({head:[50,44],sh:[50,56],hip:[50,90],kn:[30,90],ft:[47,100],kn2:[70,90],ft2:[53,100],el:[42,74],hd:[47,98],el2:[58,74],hd2:[53,98]},''),'A 腳掌相貼'],
+             [stick({head:[50,44],sh:[50,56],hip:[50,90],kn:[26,98],ft:[47,102],kn2:[74,98],ft2:[53,102],el:[42,76],hd:[47,100],el2:[58,76],hd2:[53,100]},'','<path d="M26,84 V94" class="ar"/><path d="M74,84 V94" class="ar"/><path d="M34,96 Q42,98 46,100" class="mu"/>'),'B 雙膝慢慢下沉']],
+     steps:['坐下，背部挺直，雙膝屈曲。','腳掌相貼，雙手握住腳踝。','讓雙膝慢慢向地面下沉，保持 15 至 20 秒。'],
+     why:'放鬆大腿內側和髖部。', reps:1,
+     seq:[['腳掌相貼，雙膝慢慢向下沉，保持','Soles of the feet together. Let your knees lower gently towards the floor. Hold',20,1]],
+     refs:[NHS_CD]},
+    {id:'breathe', name:'深呼吸', short:'慢慢吸氣、慢慢呼氣',
+     frames:[[stick(U({}),'','<path d="M50,6 V0" class="ar" style="opacity:0"/>'),'慢吸慢呼']],
+     steps:['站好或坐好，肩膀放鬆。','用鼻慢慢吸氣約 4 秒，再慢慢呼氣約 6 秒。','做 4 次，感受心跳慢慢平復。'],
+     why:'拉長呼氣有助身體放鬆，讓緩和更完整。', reps:4,
+     seq:[['慢慢吸氣','Breathe in slowly',4,0],['慢慢呼氣','Breathe out slowly',6,0]],
+     refs:[AHA_WC]}
+  ];
+  var WARM_INTRO='<div class="intro"><b>熱身</b>用<b>動態伸展</b>：一邊活動一邊伸展，逐步提高心跳和體溫，讓肌肉和關節準備好。<b>緩和</b>是先放慢步伐，讓心跳和血壓慢慢回落，最後才做<b>靜態伸展</b>（停定拉住 15 至 20 秒）。靜態伸展不宜在劇烈運動前代替熱身，因為可能令身體反應變慢。</div>';
+
+  var STEP_N=[['60-64',87,115,75,107],['65-69',86,116,73,107],['70-74',80,110,68,101],['75-79',73,109,68,100],['80-84',71,103,60,91],['85-89',59,91,55,85],['90-94',52,86,44,72]];
+  var SLS_N=[['60-69',33.8,30.4],['70-79',25.9,16.7],['80+',8.7,10.6]];
+  var TAPE='<path d="M80,20V114" class="pr" style="stroke-width:5"/><path d="M74,74H90" stroke="#ffd76a" stroke-width="3"/>';
+  TESTS.push(
+    {id:'step2', name:'2 分鐘原地提膝', short:'2 分鐘內膝頭提到標記幾次', test:'step',
+     frames:[[stick(U({head:[40,18],sh:[40,30],hip:[40,62],kn:[41,87],ft:[40,112],toe:[47,112],kn2:[39,87],ft2:[38,112],el:[42,46],hd:[46,60],el2:[38,46],hd2:[40,60]}),'<path d="M64,20V114" class="pr" style="stroke-width:5"/><path d="M58,88H70M58,60H70" stroke="#8fd9b6" stroke-width="2"/><path d="M56,74H72" stroke="#ffd76a" stroke-width="3"/>','<text x="74" y="91" class="tx" style="font-size:7.5px">膝蓋骨</text><text x="74" y="63" class="tx" style="font-size:7.5px">盤骨頂</text><text x="74" y="77" class="tg" style="font-size:7.5px">中點</text>'),'A 在牆上標出中點'],
+             [stick({head:[50,18],sh:[50,30],hip:[50,62],kn:[64,74],ft:[60,96],kn2:[49,87],ft2:[48,112],el:[44,44],hd:[46,58],el2:[56,46],hd2:[60,40]},TAPE,'<path d="M66,92 V78" class="ar"/>'),'B 膝頭提到標記高度']],
+     steps:['站在牆邊，在牆上貼一條膠紙，高度在膝蓋骨中間與盤骨頂（髖骨最高點）的正中間。可用一條繩由膝蓋骨拉到盤骨頂，對摺便找到中點。','聽到「開始」，原地踏步 2 分鐘，每步都把膝頭提到膠紙的高度。累了可停下休息，計時繼續；可扶牆或扶椅。','旁人只數右膝到達膠紙高度的次數。'],
+     why:'美國學者 Rikli 和 Jones 的「長者體適能測試」項目之一，測試心肺耐力，適合不便步行 6 分鐘的長者。',
+     refs:[['https://www.sralab.org/rehabilitation-measures/2-minute-step-test','美國 Shirley Ryan AbilityLab：2 分鐘原地提膝測試（英文）'],['https://www.topendsports.com/testing/tests/step-in-place-2min.htm','Topend Sports：測試方法及正常範圍（英文）'],['https://pubmed.ncbi.nlm.nih.gov/29210933/','系統性回顧：2 分鐘原地提膝測試（英文摘要）']]},
+    {id:'sls', name:'單腳站立', short:'雙手交叉，單腳可以站多久', test:'sls',
+     frames:[[stick(F({el:[58,42],hd:[44,36],el2:[42,42],hd2:[56,36]})),'A 雙手交叉放胸前'],
+             [stick(F({el:[58,42],hd:[44,36],el2:[42,42],hd2:[56,36],kn2:[60,84],ft2:[52,100]}),'','<path d="M64,100 Q66,92 62,88" class="ar"/>'),'B 提起一腳，不碰另一腳']],
+     steps:['旁邊放一張穩固的椅子或靠近牆，旁人站在身邊。雙手交叉放在胸前，眼望前方牆上一點。','提起一隻腳，放在站立腳的腳踝附近，但不要碰到。腳一離地便開始計時。','鬆開雙手、提起的腳碰地或碰另一腳、站立的腳移動，或到 45 秒，便停表。做 3 次，取最好的一次。'],
+     why:'測試靜態平衡。2022 年《英國運動醫學期刊》一項研究發現，51 至 75 歲人士中，未能單腳站立 10 秒的人，其後約 7 年內的死亡風險較高（調整其他因素後約 1.8 倍）。這是關聯，不代表單腳站不穩就是病因。',
+     refs:[['https://geriatrictoolkit.missouri.edu/balance/Normative_Values_for_the_Unipedal_Stance_Test_Springer-JGPT.pdf','Springer 等（2007）：單腳站立測試的常模（英文 PDF）'],['https://bjsm.bmj.com/content/early/2022/05/15/bjsports-2021-105360','英國運動醫學期刊（2022）：10 秒單腳站立與存活率（英文）'],['https://www.bristol.ac.uk/news/2022/june/tne-second-one-legged-stance.html','英國布里斯托大學新聞稿（英文）']]}
+  );
+  var SUITES={
+    warm:{groups:[{t:'運動前熱身',m:'約 6 分鐘',list:WARM},{t:'運動後緩和',m:'約 5 分鐘',list:COOL}], list:WARM.concat(COOL),
+         sub:'動態熱身和緩和伸展，適合步行、跑步、打球等運動的前後。',
+         note:'動作由輕到重，感到輕微拉緊便可，不應疼痛，伸展時不要彈動，也不要閉氣。如有心臟病、高血壓或關節毛病，開始運動前請先問醫生。運動時如感到胸口痛、氣喘得說不到話、頭暈或不適，請立即停止。'},
+    sit:{list:EX, sub:'坐着也可以做的簡單伸展。圖中人物面向你，所以他的左邊在你的右邊。',
+         note:'請坐在穩固、沒有轆的椅子上，動作要慢，伸展到感覺輕微拉緊便可，不應感到疼痛。如有頸、背或關節毛病，或做時感到頭暈、麻痺或疼痛，請停止並向醫生或物理治療師查詢。'},
+    stand:{list:STAND, sub:'站着做的肌力和平衡練習，每星期最少做兩次。圖中人物大多是側面，面向右方。',
+         note:'請在牆邊、枱邊或穩固的椅子旁邊做，需要時扶一扶；穿防滑的鞋。由少做起，慢慢增加次數。如感到疼痛、頭暈或不適，請立即停止。有心臟病、近期做過手術或容易跌倒的人士，開始前請先問醫生。'},
+    test:{list:TESTS, sub:'長者跌倒風險的常用篩查測試（美國 CDC STEADI）。請一人做測試，另一人在旁看顧及計時。',
+         note:'這些是篩查，不是診斷。測試時旁人必須站在身邊，隨時準備扶住。如成績顯示跌倒風險較高，或有頭暈、曾經跌倒、害怕跌倒，請向醫生或物理治療師查詢，他們可建議合適的運動，例如平衡訓練或太極。'}
+  };
+
+  /* ---------- 一覽表: every action of the four sets, today's ticks and running totals ---------- */
+  var GAIN={turn:'活動頸椎關節，伸展胸鎖乳突肌，增加頸部旋轉幅度',tilt:'伸展斜方肌上部及斜角肌，紓緩頸側繃緊',roll:'活動肩胛骨，放鬆斜方肌及提肩胛肌',chest:'伸展胸大肌，強化菱形肌，矯正圓肩寒背',twist:'活動胸椎，伸展腹斜肌，保持脊柱旋轉幅度',reach:'伸展背闊肌及肩關節，拉開脊柱',cross:'伸展三角肌後束及肩袖肌群',ankle:'活動踝關節，小腿肌泵推動靜脈回流',eyes:'放鬆睫狀肌，增加眨眼，減少眼睛疲勞及乾澀',pmr:'先收縮後放鬆骨骼肌，降低肌肉張力及壓力反應',
+    sts:'強化股四頭肌及臀大肌，維持下肢功能',squat:'強化股四頭肌、臀肌，穩定膝關節',calf:'強化腓腸肌及比目魚肌，改善踝部平衡',wall:'強化胸大肌、三角肌前束及肱三頭肌',sidestep:'強化臀中肌，穩定骨盆，改善側向平衡',heeltoe:'訓練前庭及本體感覺，收窄步態仍保平衡',oneleg:'強化臀中肌及足踝穩定肌，提升單腳支撐',stepup:'強化股四頭肌及臀大肌，訓練膝髖協調',
+    cst:'評估下肢肌力及耐力（股四頭肌、臀肌）',tug:'評估步態、轉身及整體活動能力',bal:'評估靜態平衡及本體感覺',step2:'評估心肺耐力及髖屈肌耐力',sls:'評估單腳平衡，與整體健康及壽命相關',
+    march:'提升心率及肌肉溫度，增加關節滑液',heeldig:'活動踝關節，熱身脛前肌及小腿肌',kneelift:'活動髖關節，啟動髂腰肌，訓練協調',shroll:'活動盂肱關節及肩胛骨，熱身肩袖肌群',kneebend:'活動膝髖關節，熱身股四頭肌及臀肌',
+    slowwalk:'心率血壓逐步回落，避免血液積聚下肢',calfst:'伸展腓腸肌及比目魚肌，減少運動後繃緊',quadst:'伸展股四頭肌及髂腰肌，減輕膝前壓力',hamst:'伸展膕繩肌，減輕腰椎及骨盆拉扯',innerst:'伸展內收肌群，增加髖關節活動幅度',breathe:'延長呼氣，啟動副交感神經，心率放緩'};
+  var TSEC={cst:60,tug:60,bal:60,step2:180,sls:120};
+  var TGROUPS=[{s:'warm',t:'熱身及緩和 · 熱身',list:WARM},{s:'warm',t:'熱身及緩和 · 緩和',list:COOL},{s:'sit',t:'坐姿伸展',list:EX},{s:'stand',t:'站立運動',list:STAND},{s:'test',t:'長者測試',list:TESTS}];
+  function secOf(x){ return x.seq ? x.reps*x.seq.reduce(function(a,s){return a+s[2]},0) : TSEC[x.id]||60 }
+  function fmtT(s){ return s<60 ? Math.round(s/5)*5+' 秒' : Math.round(s/60*2)/2+' 分' }
+  function dayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2) }
+  function getLog(){ var L=store('log'); if(!L||typeof L!=='object') L={days:{},last:{}}; L.days=L.days||{}; L.last=L.last||{}; return L }
+  function logDone(id,res){ var L=getLog(), k=dayKey(); L.days[k]=L.days[k]||{}; L.days[k][id]=(L.days[k][id]||0)+1; if(res) L.last[id]=res; store('log',L) }
+  function lastRes(id,res){ var L=getLog(); L.last[id]=res; store('log',L) }
+  function totalOf(L,id){ var n=0; for(var d in L.days) n+=L.days[d][id]||0; return n }
+  function streak(L){ var n=0, d=new Date(); if(!L.days[dayKey(d)]) d.setDate(d.getDate()-1);
+    while(L.days[dayKey(d)] && Object.keys(L.days[dayKey(d)]).length){ n++; d.setDate(d.getDate()-1) } return n }
+  function table(){
+    var L=getLog(), T=L.days[dayKey()]||{}, all=0, todayN=0, todayS=0, grand=0, open=store('tblOpen'); if(open==null) open=true;
+    TGROUPS.forEach(function(G){ G.list.forEach(function(x){ all++; if(T[x.id]){ todayN++; todayS+=secOf(x)*T[x.id] } grand+=totalOf(L,x.id) }) });
+    var wk='', d=new Date(); d.setDate(d.getDate()-6);
+    for(var i=0;i<7;i++){ var k=dayKey(d), c=L.days[k]?Object.keys(L.days[k]).reduce(function(a,q){return a+L.days[k][q]},0):0;
+      wk+='<span class="wd'+(c?' on':'')+(i===6?' td':'')+'" title="'+k+'"><i>'+'日一二三四五六'[d.getDay()]+'</i>'+(c||'')+'</span>'; d.setDate(d.getDate()+1) }
+    var w=document.createElement('details'); w.className='tbl'; w.open=open;
+    var h='<summary><b>📋 一覽表</b><span class="meta">今日 '+todayN+' / '+all+' 項 · 累計 '+grand+' 次</span></summary>'
+      +'<div class="sumrow"><div><b>'+todayN+'</b><span>今日完成項目</span></div><div><b>'+(todayS<60?Math.round(todayS)+'″':Math.round(todayS/60)+'′')+'</b><span>今日運動時間</span></div><div><b>'+streak(L)+'</b><span>連續日數</span></div><div class="wk">'+wk+'<span class="wkl">近 7 天（每天次數）</span></div></div>'
+      +'<table class="act"><thead><tr><th>動作</th><th>付出</th><th>收穫</th><th>今日</th><th>累計</th></tr></thead><tbody>';
+    TGROUPS.forEach(function(G,gi){
+      var gd=0, gt=0, gs=0; G.list.forEach(function(x){ if(T[x.id]) gd++; gt+=totalOf(L,x.id); gs+=secOf(x) });
+      h+='<tr class="gr'+(G.s===suite?' cur':'')+'" data-s="'+G.s+'"><td colspan="2">'+G.t+'</td><td>共 '+G.list.length+' 項，約 '+Math.round(gs/60)+' 分鐘</td><td>'+gd+'/'+G.list.length+'</td><td>'+gt+'</td></tr>';
+      G.list.forEach(function(x){ var n=T[x.id]||0, tot=totalOf(L,x.id), lr=x.test&&L.last[x.id];
+        h+='<tr class="'+(G.s===suite?'cur':'')+(n?' dn':'')+'"><td><button class="an" data-id="'+x.id+'" data-s="'+G.s+'">'+esc(x.name)+'</button></td><td>'+fmtT(secOf(x))+'</td><td>'+esc(GAIN[x.id]||'')+(lr?'<small>上次：'+esc(lr)+'</small>':'')+'</td>'
+          +'<td><label class="tk"><input type="checkbox" data-id="'+x.id+'"'+(n?' checked':'')+'>'+(n>1?'<small>×'+n+'</small>':'')+'</label></td><td>'+(tot||'—')+'</td></tr>' }) });
+    h+='</tbody><tfoot><tr><td colspan="3">合計</td><td>'+todayN+'/'+all+'</td><td>'+grand+'</td></tr></tfoot></table>'
+      +'<div class="tnote">按「跟做」做完一項，或完成一項測試，會自動打勾及加入累計；自己做了也可以手動打勾。勾選紀錄每天重新開始，累計一直保留在這部裝置。按動作名稱可直接開始。'
+      +' <button id="tclr">清除紀錄</button></div>';
+    w.innerHTML=h;
+    w.addEventListener('toggle',function(){ store('tblOpen',w.open) });
+    [].forEach.call(w.querySelectorAll('input[type=checkbox]'),function(c){ c.addEventListener('change',function(){
+      var L2=getLog(), k=dayKey(); L2.days[k]=L2.days[k]||{};
+      if(c.checked) L2.days[k][c.dataset.id]=1; else delete L2.days[k][c.dataset.id];
+      if(!Object.keys(L2.days[k]).length) delete L2.days[k];
+      store('log',L2); var y=window.scrollY; list(); window.scrollTo(0,y) }) });
+    [].forEach.call(w.querySelectorAll('.an'),function(b){ b.addEventListener('click',function(){
+      var x=null; TGROUPS.forEach(function(G){ G.list.forEach(function(q){ if(q.id===b.dataset.id) x=q }) });
+      setSuite(b.dataset.s,true); detail(x) }) });
+    [].forEach.call(w.querySelectorAll('tr.gr'),function(r){ r.addEventListener('click',function(){ if(r.dataset.s!==suite){ var y=window.scrollY; setSuite(r.dataset.s); window.scrollTo(0,y) } }) });
+    var clr=w.querySelector('#tclr'), armed=false;
+    clr.addEventListener('click',function(){ if(!armed){ armed=true; clr.textContent='再按一次確定清除'; setTimeout(function(){ armed=false; clr.textContent='清除紀錄' },3000); return }
+      store('log',{days:{},last:{}}); list() });
+    return w;
+  }
+
+  /* ---------- sound and voice ---------- */
+  var AC=null, cueOn=document.getElementById('cue'), voiceOn=document.getElementById('voice'), langSel=document.getElementById('lang');
+  function store(k,v){try{ if(v===undefined) return JSON.parse(localStorage.getItem('iceRelax.'+k)||'null'); localStorage.setItem('iceRelax.'+k,JSON.stringify(v)) }catch(e){ return null }}
+  var pref=store('pref')||{cue:true,voice:false,lang:'zh-HK'}; cueOn.checked=pref.cue; voiceOn.checked=pref.voice; langSel.value=pref.lang; langSel.hidden=!pref.voice;
+  var vol=(store('vol')==null)?0.7:store('vol');
+  function savePref(){ pref={cue:cueOn.checked,voice:voiceOn.checked,lang:langSel.value}; store('pref',pref); langSel.hidden=!pref.voice }
+  function volSlider(){                       // 音量 slider for each exercise and test; all sliders share one setting
+    var w=document.createElement('label'); w.className='vol';
+    w.innerHTML='🔈 音量 <input type="range" min="0" max="1" step="0.05" aria-label="音量"> <span></span>';
+    var r=w.querySelector('input'), pct=w.querySelector('span');
+    function show(){ r.value=vol; pct.textContent=Math.round(vol*100)+'%' } show();
+    r.addEventListener('input',function(){ vol=+r.value; store('vol',vol); show() });
+    r.addEventListener('change',function(){ tone(660,0.3) });          // a short tone to hear the new level
+    return w;
+  }
+  cueOn.addEventListener('change',savePref); langSel.addEventListener('change',function(){ savePref(); say('朗讀已開啟','Voice guidance is on.') });
+  voiceOn.addEventListener('change',function(){ savePref(); if(voiceOn.checked) say('朗讀已開啟','Voice guidance is on.') });
+  if(!window.speechSynthesis){ voiceOn.disabled=true; voiceOn.parentNode.title='這個瀏覽器不支援朗讀'; var _n=document.createElement('small');_n.textContent='（這個瀏覽器不支援朗讀，請改用 Chrome 或 Safari 開啟）';_n.style.cssText='color:#ffd76a;font-size:12px;margin-left:4px';voiceOn.parentNode.after(_n) }
+  (function(){ if(!window.speechSynthesis) return; try{ if(store('voiceAsked')!=null) return }catch(e){} var vq=document.createElement('div'); vq.className='vq'; vq.innerHTML='<div class="vqin" role="dialog" aria-modal="true" aria-label="朗讀"><b>要開啟朗讀嗎？</b><p>練習時會用聲音讀出每一步，不用一直看着螢幕。之後可隨時用「朗讀」✓ 開或關。</p><div><button type="button" data-v="1">開啟朗讀</button><button type="button" data-v="0">暫時不用</button></div></div>'; document.body.appendChild(vq); var b1=vq.querySelector('[data-v="1"]'); try{b1.focus()}catch(e){} vq.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var on=b.getAttribute('data-v')==='1'; store('voiceAsked',1); voiceOn.checked=on; savePref(); vq.remove(); if(on){ say('朗讀已開啟','Voice guidance is on.') } }); })();
+  function tone(f,len){
+    if(!cueOn.checked) return;
+    try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+      var t=AC.currentTime+0.01, o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t); if(vol<=0.001) return; g.gain.exponentialRampToValueAtTime(Math.max(0.0002,0.2*vol),t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+(len||0.5));
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+(len||0.5)+0.05) }catch(e){}
+  }
+  function say(zh,en){
+    if(!voiceOn.checked || !window.speechSynthesis) return;
+    try{ speechSynthesis.cancel(); var want=langSel.value, isEn=/^en/.test(want), text=isEn?en:zh; if(!text) return;
+      var u=new SpeechSynthesisUtterance(text), vs=speechSynthesis.getVoices();
+      var v=vs.filter(function(x){return x.lang.replace('_','-')===want})[0] || vs.filter(function(x){return isEn ? /^en/i.test(x.lang) : (/^zh/i.test(x.lang) && (want==='zh-HK' ? /HK|yue/i.test(x.lang) : !/HK|yue/i.test(x.lang)))})[0] || (isEn?null:vs.filter(function(x){return /^zh/i.test(x.lang)})[0]);
+      if(v) u.voice=v; u.lang=v?v.lang:want; u.rate=0.9; u.volume=Math.max(0,Math.min(1,vol)); if(vol<=0.001) return; speechSynthesis.speak(u) }catch(e){}
+  }
+  var wake=null;
+  function keepAwake(on){ try{ if(on && navigator.wakeLock && !wake) navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){}); if(!on && wake){ wake.release(); wake=null } }catch(e){} }
+
+  /* ---------- views ---------- */
+  var view=document.getElementById('view'), timer=0, runState=null;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function stop(){ clearInterval(timer); timer=0; runState=null; keepAwake(false); try{speechSynthesis.cancel()}catch(e){} }
+  var suite=store('suite')||'warm';
+  function setSuite(k,quiet){
+    suite=k; store('suite',k);
+    [].forEach.call(document.querySelectorAll('#tabs button'),function(b){ b.setAttribute('aria-pressed',b.dataset.s===k?'true':'false') });
+    document.getElementById('sub').textContent=SUITES[k].sub; document.getElementById('note').textContent=SUITES[k].note;
+    var all=document.getElementById('all'); all.hidden=(k==='test'||k==='warm');
+    if(k!=='test'&&k!=='warm'){ var t=SUITES[k].list.reduce(function(a,x){return a+x.reps*x.seq.reduce(function(b,s){return b+s[2]},0)},0); all.textContent='▶ 全套跟做（約 '+Math.round(t/60)+' 分鐘）' }
+    if(!quiet) list();
+  }
+  [].forEach.call(document.querySelectorAll('#tabs button'),function(b){ b.addEventListener('click',function(){ setSuite(b.dataset.s) }) });
+  function mins(L){ return Math.round(L.reduce(function(a,x){return a+x.reps*x.seq.reduce(function(b,s){return b+s[2]},0)},0)/60) }
+  function list(){
+    stop();
+    var S=SUITES[suite];
+    if(S.groups){
+      view.innerHTML=''; view.appendChild(table()); view.insertAdjacentHTML('beforeend',WARM_INTRO);
+      S.groups.forEach(function(G){
+        var h=document.createElement('div'); h.className='gh';
+        h.innerHTML='<b>'+G.t+'</b><span class="meta">'+G.list.length+' 項，約 '+mins(G.list)+' 分鐘</span><button>▶ 全套跟做</button>';
+        h.querySelector('button').addEventListener('click',function(){ routine(G.list) });
+        view.appendChild(h); view.appendChild(cards(G.list));
+      });
+      return;
+    }
+    view.innerHTML=''; view.appendChild(table()); view.appendChild(cards(S.list));
+  }
+  function cards(L){
+    var g=document.createElement('div'); g.className='grid';
+    L.forEach(function(x){
+      var b=document.createElement('button'); b.className='card';
+      b.innerHTML=x.frames[x.frames.length>2?1:x.frames.length-1][0]+'<div><b>'+x.name+'</b><span>'+x.short+'</span></div>';
+      b.addEventListener('click',function(){ detail(x) });
+      g.appendChild(b);
+    });
+    return g;
+  }
+  function detail(x,routine){
+    stop();
+    if(x.test) return testDetail(x);
+    var total=x.seq.reduce(function(a,s){return a+s[2]},0)*x.reps;
+    var p=document.createElement('div'); p.className='panel';
+    p.innerHTML='<div class="ph"><b>'+x.name+'</b><span class="meta">約 '+Math.round(total/5)*5+' 秒'+(routine?' · 全套第 '+(routine.i+1)+' / '+routine.n+' 項':'')+'</span><span class="sp"></span><button id="back">✕</button></div>'
+      +'<div class="frames">'+x.frames.map(function(f,i){return '<div class="fr" data-f="'+i+'">'+f[0]+'<i>'+esc(f[1])+'</i></div>'}).join('')+'</div>'
+      +'<ol class="steps">'+x.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>'
+      +'<div class="why">'+esc(x.why)+'</div>'
+      +'<div class="run"><div class="now" id="now">按「跟做」，跟着提示做</div><div class="count" id="cnt"></div><div class="meta" id="rep"></div><div class="prog"><i id="pg"></i></div>'
+      +'<div class="row"><button class="go" id="go">▶ 跟做</button>'+(routine?'<button id="skip">下一項 ⏭</button>':'')+'</div></div>'
+      +'<details class="refs"><summary>參考資料</summary><ul>'+x.refs.concat([W_STRETCH]).map(function(r){return '<li><a href="'+esc(r[0])+'" target="_blank" rel="noopener noreferrer">'+esc(r[1])+'</a></li>'}).join('')+'</ul></details>';
+    view.innerHTML=''; view.appendChild(p); window.scrollTo(0,0);
+    p.querySelector('.run').appendChild(volSlider());
+    p.querySelector('#back').addEventListener('click',list);
+    var go=p.querySelector('#go'), now=p.querySelector('#now'), cnt=p.querySelector('#cnt'), rep=p.querySelector('#rep'), pg=p.querySelector('#pg');
+    var frames=[].slice.call(p.querySelectorAll('.fr'));
+    function mark(i){ frames.forEach(function(f,k){ f.classList.toggle('active',k===i) }) }
+    if(routine) p.querySelector('#skip').addEventListener('click',function(){ routine.next() });
+    go.addEventListener('click',function(){
+      if(runState){ stop(); go.textContent='▶ 跟做'; now.textContent='已停止'; cnt.textContent=''; mark(-1); return }
+      start();
+    });
+    function start(){
+      var steps=[]; for(var r=0;r<x.reps;r++) x.seq.forEach(function(s){ steps.push({s:s,r:r}) });
+      var k=-1, left=0, done=0; runState={}; keepAwake(true); go.textContent='■ 停止';
+      function next(){
+        k++;
+        if(k>=steps.length){ stop(); go.textContent='▶ 再做一次'; now.textContent='完成！已打勾'; cnt.textContent='✓'; logDone(x.id); mark(-1); pg.style.width='100%'; tone(784,0.8);
+          say('完成','Done'); if(routine) setTimeout(function(){ if(!runState) routine.next() },1500); return }
+        var st=steps[k]; left=st.s[2]; now.textContent=st.s[0]; mark(st.s[3]); cnt.textContent=left;
+        rep.textContent=x.reps>1?'第 '+(st.r+1)+' / '+x.reps+' 次':''; tone(k%2?523:659); say(st.s[0],st.s[1]);
+      }
+      next();
+      timer=setInterval(function(){
+        left--; done++; pg.style.width=Math.min(100,done/total*100)+'%';
+        if(left<=0) next(); else { cnt.textContent=left; if(left<=3) tone(440,0.15) }
+      },1000);
+    }
+    if(routine && routine.auto) start();
+  }
+  document.getElementById('all').addEventListener('click',function(){ routine(SUITES[suite].list) });
+  function routine(EXL){
+    var R={i:0,auto:true,next:function(){ R.i++; if(R.i>=EXL.length){ stop(); list(); var d=document.createElement('div'); d.className='panel'; d.style.marginBottom='8px';
+      d.innerHTML='<b>全套完成！</b> <span class="meta">做得好，記得每隔一段時間起來走動一下。</span>'; view.insertBefore(d,view.firstChild); tone(784,1); say('全套完成，做得好','All done. Well done.'); return }
+      detail(EXL[R.i],R) }, n:EXL.length};
+    detail(EXL[0],R);
+  }
+
+  /* ---------- the three tests ---------- */
+  function testDetail(x){
+    var p=document.createElement('div'); p.className='panel';
+    p.innerHTML='<div class="ph"><b>'+x.name+'</b><span class="sp"></span><button id="back">✕</button></div>'
+      +'<div class="frames">'+x.frames.map(function(f,i){return '<div class="fr" data-f="'+i+'">'+f[0]+'<i>'+esc(f[1])+'</i></div>'}).join('')+'</div>'
+      +'<ol class="steps">'+x.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><div class="why">'+esc(x.why)+'</div>'
+      +'<div class="warn">測試時旁人必須站在身邊，隨時準備扶住。這是篩查，不是診斷。</div><div class="run" id="tr"></div>'
+      +'<details class="refs"><summary>參考資料</summary><ul>'+x.refs.map(function(r){return '<li><a href="'+esc(r[0])+'" target="_blank" rel="noopener noreferrer">'+esc(r[1])+'</a></li>'}).join('')+'</ul></details>';
+    view.innerHTML=''; view.appendChild(p); window.scrollTo(0,0);
+    p.querySelector('#back').addEventListener('click',list);
+    var box=p.querySelector('#tr'), frames=[].slice.call(p.querySelectorAll('.fr'));
+    function mark(i){ frames.forEach(function(f,k){ f.classList.toggle('active',k===i) }) }
+    p.querySelector('.warn').insertAdjacentElement('afterend',(function(){ var d=document.createElement('div'); d.className='run'; d.appendChild(volSlider()); return d })());
+    ({chair:runChair,tug:runTug,balance:runBalance,step:runStep,sls:runSLS})[x.test](box,mark);
+  }
+  function runChair(box,mark){
+    var saved=store('who')||{age:'65-69',sex:'f'};
+    box.innerHTML='<div class="row"><label class="meta">年齡 <select id="age">'+NORM.map(function(n){return '<option>'+n[0]+'</option>'}).join('')+'</select></label>'
+      +'<label class="meta">性別 <select id="sex"><option value="m">男</option><option value="f">女</option></select></label></div>'
+      +'<div class="count" id="cnt">30</div><div class="now" id="now">準備好便按「開始」</div>'
+      +'<div class="row"><button class="go tbtn" id="go">開始</button></div>'
+      +'<div class="row"><button class="tap" id="tap" disabled>＋1 站起</button><button id="minus" disabled>−1</button></div>'
+      +'<div class="meta">旁人每見一次完全站直，便按「＋1」。現在：<b id="n" style="font-size:18px">0</b> 次</div><div id="res"></div>';
+    var age=box.querySelector('#age'), sex=box.querySelector('#sex'), go=box.querySelector('#go'), tap=box.querySelector('#tap'), minus=box.querySelector('#minus');
+    var cnt=box.querySelector('#cnt'), now=box.querySelector('#now'), nEl=box.querySelector('#n'), res=box.querySelector('#res'), n=0, left=30;
+    age.value=saved.age; sex.value=saved.sex;
+    function remember(){ store('who',{age:age.value,sex:sex.value}) } age.addEventListener('change',function(){remember(); if(!timer) judge()}); sex.addEventListener('change',function(){remember(); if(!timer) judge()});
+    function setN(v){ n=Math.max(0,v); nEl.textContent=n }
+    tap.addEventListener('click',function(){ setN(n+1); tone(660,0.12); mark(1); setTimeout(function(){mark(0)},400) });
+    minus.addEventListener('click',function(){ setN(n-1) });
+    function judge(){
+      if(go.dataset.done!=='1') return;
+      var row=NORM.filter(function(r){return r[0]===age.value})[0], lim=sex.value==='m'?row[1]:row[2];
+      var low=n<lim; lastRes('cst',n+' 次');
+      res.innerHTML='<div class="res">結果：<b>'+n+' 次</b>（'+age.value+' 歲'+(sex.value==='m'?'男性':'女性')+'，少於 '+lim+' 次即低於平均）<br>'
+        +(low?'成績<b>低於同齡平均</b>，表示跌倒風險較高。建議向醫生或物理治療師查詢，並多做腿力及平衡練習。':'成績達到或高於同齡平均。繼續保持運動習慣。')
+        +'<table class="nm"><tr><th>年齡</th><th>男</th><th>女</th></tr>'+NORM.map(function(r){return '<tr'+(r[0]===age.value?' style="color:#ffd76a"':'')+'><td>'+r[0]+'</td><td>&lt; '+r[1]+'</td><td>&lt; '+r[2]+'</td></tr>'}).join('')+'</table>'
+        +'<span class="meta">表中為「低於平均」的次數（美國 CDC STEADI）。如必須用手撐才能站起，記 0 次。</span></div>';
+    }
+    go.addEventListener('click',function(){
+      if(timer){ stop(); go.textContent='開始'; tap.disabled=minus.disabled=true; now.textContent='已停止'; return }
+      setN(0); left=30; res.innerHTML=''; go.dataset.done=''; cnt.textContent=left; now.textContent='開始！'; tone(880,0.4); say('開始','Go');
+      go.textContent='停止'; tap.disabled=minus.disabled=false; mark(0); runState={}; keepAwake(true);
+      timer=setInterval(function(){ left--; cnt.textContent=left; if(left<=3 && left>0) tone(440,0.12);
+        if(left<=0){ stop(); tone(784,0.8); say('時間到','Time'); now.textContent='時間到！如最後一次已站起一半以上，可再按「＋1」。'; go.textContent='再測一次'; go.dataset.done='1'; mark(-1); logDone('cst'); judge() } },1000);
+    });
+    tap.addEventListener('click',function(){ if(go.dataset.done==='1') judge() }); minus.addEventListener('click',function(){ if(go.dataset.done==='1') judge() });
+  }
+  function runTug(box,mark){
+    box.innerHTML='<div class="count" id="cnt">0.0</div><div class="meta">秒</div><div class="now" id="now">說「開始」的同時按下</div>'
+      +'<div class="row"><button class="tap" id="go">開始</button></div><div id="res"></div>';
+    var go=box.querySelector('#go'), cnt=box.querySelector('#cnt'), now=box.querySelector('#now'), res=box.querySelector('#res'), t0=0, raf=0;
+    function tick(){ cnt.textContent=((performance.now()-t0)/1000).toFixed(1); raf=requestAnimationFrame(tick) }
+    go.addEventListener('click',function(){
+      if(!t0){ t0=performance.now(); res.innerHTML=''; go.textContent='停（已坐下）'; now.textContent='計時中…坐回椅子便按「停」'; tone(880,0.4); say('開始','Go'); mark(0); keepAwake(true); tick(); return }
+      cancelAnimationFrame(raf); var sec=(performance.now()-t0)/1000; t0=0; cnt.textContent=sec.toFixed(1); go.textContent='再測一次'; now.textContent='完成'; keepAwake(false); tone(784,0.6); mark(-1); logDone('tug',sec.toFixed(1)+' 秒');
+      res.innerHTML='<div class="res">結果：<b>'+sec.toFixed(1)+' 秒</b><br>'+(sec>=12?'需要 <b>12 秒或以上</b>，表示跌倒風險較高。建議向醫生或物理治療師查詢。':'少於 12 秒。')
+        +'<br><span class="meta">旁人也可留意：步速是否很慢、步幅短、拖腳、要扶牆、轉身不穩。如有這些情況，即使時間少於 12 秒，也值得向醫生查詢。</span></div>';
+    });
+  }
+  function runBalance(box,mark){
+    var NAMES=['雙腳並排','半前後腳','前後腳成直線','單腳站'], EN=['Feet side by side','Semi-tandem stand','Tandem stand','Stand on one foot'];
+    var times=[], stage=0;
+    box.innerHTML='<div class="now" id="now"></div><div class="count" id="cnt">10</div>'
+      +'<div class="row"><button class="go tbtn" id="go">開始</button><button class="tbtn" id="fail" disabled>站不穩 / 腳移動了</button></div><div id="res"></div>';
+    var now=box.querySelector('#now'), cnt=box.querySelector('#cnt'), go=box.querySelector('#go'), fail=box.querySelector('#fail'), res=box.querySelector('#res'), t0=0;
+    function show(){ now.textContent='第 '+(stage+1)+' 階段：'+NAMES[stage]+'。站穩後按「開始」'; cnt.textContent='10'; mark(stage); go.disabled=false; fail.disabled=true; go.textContent='開始' }
+    function finish(){
+      stop(); go.disabled=true; fail.disabled=true; mark(-1);
+      var rows=NAMES.map(function(nm,i){ return '<tr><td>'+(i+1)+' '+nm+'</td><td>'+(times[i]==null?'—':times[i].toFixed(1)+' 秒')+'</td></tr>' }).join('');
+      var risk=!(times[2]>=10); logDone('bal','第 3 階段 '+(times[2]==null?'—':times[2].toFixed(1)+' 秒'));
+      res.innerHTML='<div class="res"><table class="nm"><tr><th>階段</th><th>保持時間</th></tr>'+rows+'</table>'
+        +(risk?'未能保持<b>前後腳成直線（第 3 階段）10 秒</b>，表示跌倒風險較高。建議向物理治療師查詢平衡訓練，或參加太極等防跌運動。':'能保持前後腳成直線 10 秒。')
+        +'<div class="row"><button id="again">再測一次</button></div></div>';
+      res.querySelector('#again').addEventListener('click',function(){ times=[]; stage=0; res.innerHTML=''; show() });
+      tone(784,0.8);
+    }
+    function end(ok){
+      var sec=Math.min(10,(performance.now()-t0)/1000); stop(); times[stage]=ok?10:sec; tone(ok?784:330,0.5);
+      if(ok && stage<3){ stage++; now.textContent='做到了！'; setTimeout(show,900) } else finish();
+    }
+    go.addEventListener('click',function(){
+      t0=performance.now(); go.disabled=true; fail.disabled=false; runState={}; keepAwake(true); tone(880,0.3); say(NAMES[stage]+'，開始',EN[stage]+'. Begin.');
+      timer=setInterval(function(){ var left=Math.ceil(10-(performance.now()-t0)/1000); cnt.textContent=Math.max(0,left); if(left<=0) end(true) },200);
+    });
+    fail.addEventListener('click',function(){ end(false) });
+    show();
+  }
+  function runStep(box,mark){
+    var saved=store('who')||{age:'65-69',sex:'f'};
+    box.innerHTML='<div class="row"><label class="meta">年齡 <select id="age">'+STEP_N.map(function(n){return '<option>'+n[0]+'</option>'}).join('')+'</select></label>'
+      +'<label class="meta">性別 <select id="sex"><option value="m">男</option><option value="f">女</option></select></label></div>'
+      +'<div class="count" id="cnt">2:00</div><div class="now" id="now">準備好便按「開始」</div>'
+      +'<div class="row"><button class="go tbtn" id="go">開始</button></div>'
+      +'<div class="row"><button class="tap" id="tap" disabled>＋1 右膝到位</button><button id="minus" disabled>−1</button></div>'
+      +'<div class="meta">現在：<b id="n" style="font-size:18px">0</b> 次</div><div id="res"></div>';
+    var age=box.querySelector('#age'), sex=box.querySelector('#sex'), go=box.querySelector('#go'), tap=box.querySelector('#tap'), minus=box.querySelector('#minus');
+    var cnt=box.querySelector('#cnt'), now=box.querySelector('#now'), nEl=box.querySelector('#n'), res=box.querySelector('#res'), n=0, left=120, done=false;
+    age.value=saved.age; sex.value=saved.sex;
+    function remember(){ store('who',{age:age.value,sex:sex.value}); if(done) judge() }
+    age.addEventListener('change',remember); sex.addEventListener('change',remember);
+    function setN(v){ n=Math.max(0,v); nEl.textContent=n; if(done) judge() }
+    tap.addEventListener('click',function(){ setN(n+1); tone(660,0.1); mark(1); setTimeout(function(){mark(0)},300) });
+    minus.addEventListener('click',function(){ setN(n-1) });
+    function judge(){
+      lastRes('step2',n+' 次'); var r=STEP_N.filter(function(x){return x[0]===age.value})[0], lo=sex.value==='m'?r[1]:r[3], hi=sex.value==='m'?r[2]:r[4];
+      res.innerHTML='<div class="res">結果：<b>'+n+' 次</b>（'+age.value+' 歲'+(sex.value==='m'?'男性':'女性')+'，正常範圍 '+lo+' 至 '+hi+' 次）<br>'
+        +(n<lo?'<b>低於正常範圍</b>，心肺耐力較弱。可多做步行等帶氧運動；如同時有氣促、胸口不適，請向醫生查詢。':n>hi?'<b>高於正常範圍</b>，心肺耐力很好。':'在<b>正常範圍</b>內。')
+        +'<table class="nm"><tr><th>年齡</th><th>男</th><th>女</th></tr>'+STEP_N.map(function(x){return '<tr'+(x[0]===age.value?' style="color:#ffd76a"':'')+'><td>'+x[0]+'</td><td>'+x[1]+'–'+x[2]+'</td><td>'+x[3]+'–'+x[4]+'</td></tr>'}).join('')+'</table>'
+        +'<span class="meta">正常範圍為同齡人士中間一半的成績（Rikli 及 Jones）。</span></div>';
+    }
+    go.addEventListener('click',function(){
+      if(timer){ stop(); go.textContent='開始'; tap.disabled=minus.disabled=true; now.textContent='已停止'; return }
+      done=false; setN(0); left=120; res.innerHTML=''; cnt.textContent='2:00'; now.textContent='開始！每步膝頭提到膠紙高度'; tone(880,0.4); say('開始','Go');
+      go.textContent='停止'; tap.disabled=minus.disabled=false; mark(1); runState={}; keepAwake(true);
+      timer=setInterval(function(){ left--; cnt.textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2);
+        if(left===60){ tone(523,0.3); say('還有一分鐘','One minute left') }
+        if(left<=3 && left>0) tone(440,0.12);
+        if(left<=0){ stop(); tone(784,0.8); say('時間到','Time'); now.textContent='時間到！'; go.textContent='再測一次'; tap.disabled=minus.disabled=false; done=true; mark(-1); logDone('step2'); judge() } },1000);
+    });
+  }
+  function runSLS(box,mark){
+    var saved=store('who2')||{age:'60-69',sex:'f'}, trials=[];
+    box.innerHTML='<div class="row"><label class="meta">年齡 <select id="age">'+SLS_N.map(function(n){return '<option>'+n[0]+'</option>'}).join('')+'</select></label>'
+      +'<label class="meta">性別 <select id="sex"><option value="m">男</option><option value="f">女</option></select></label></div>'
+      +'<div class="count" id="cnt">0.0</div><div class="meta">秒（最多 45 秒）</div><div class="now" id="now">第 1 / 3 次：腳一離地便按「開始」</div>'
+      +'<div class="row"><button class="tap" id="go">開始</button></div><div class="meta" id="trl"></div><div id="res"></div>';
+    var age=box.querySelector('#age'), sex=box.querySelector('#sex'), go=box.querySelector('#go'), cnt=box.querySelector('#cnt'), now=box.querySelector('#now'), tr=box.querySelector('#trl'), res=box.querySelector('#res'), t0=0, raf=0;
+    age.value=saved.age; sex.value=saved.sex;
+    function remember(){ store('who2',{age:age.value,sex:sex.value}); if(trials.length===3) judge() }
+    age.addEventListener('change',remember); sex.addEventListener('change',remember);
+    function tick(){ var t=(performance.now()-t0)/1000; if(t>=45){ end(); return } cnt.textContent=t.toFixed(1); raf=requestAnimationFrame(tick) }
+    function end(){
+      cancelAnimationFrame(raf); var t=Math.min(45,(performance.now()-t0)/1000); t0=0; trials.push(t); cnt.textContent=t.toFixed(1); keepAwake(false); tone(t>=45?784:440,0.5); mark(0);
+      tr.textContent='各次成績：'+trials.map(function(x){return x.toFixed(1)+' 秒'}).join('、');
+      if(trials.length<3){ go.textContent='開始'; now.textContent='休息一會。第 '+(trials.length+1)+' / 3 次：腳一離地便按「開始」' }
+      else { go.textContent='重新測試'; now.textContent='完成 3 次'; logDone('sls'); judge() }
+    }
+    function judge(){
+      var best=Math.max.apply(null,trials); lastRes('sls','最好 '+best.toFixed(1)+' 秒'); var r=SLS_N.filter(function(x){return x[0]===age.value})[0], avg=sex.value==='m'?r[1]:r[2];
+      res.innerHTML='<div class="res">最好成績：<b>'+best.toFixed(1)+' 秒</b><br>同齡'+(sex.value==='m'?'男性':'女性')+'的平均最好成績約 '+avg+' 秒（Springer 等，2007）。'
+        +(best<10?'<br><b>未能站滿 10 秒</b>，平衡較弱，跌倒風險可能較高。建議多做平衡練習，並向醫生或物理治療師查詢。':best<avg?'<br>低於同齡平均，可多做「站立運動」中的平衡練習。':'<br>達到或高於同齡平均。')
+        +'<table class="nm"><tr><th>年齡</th><th>男</th><th>女</th></tr>'+SLS_N.map(function(x){return '<tr'+(x[0]===age.value?' style="color:#ffd76a"':'')+'><td>'+x[0]+'</td><td>'+x[1]+' 秒</td><td>'+x[2]+' 秒</td></tr>'}).join('')+'</table>'
+        +'<span class="meta">表中為三次中最好成績的平均值，個人差異很大，只作參考。</span></div>';
+    }
+    go.addEventListener('click',function(){
+      if(t0){ end(); return }
+      if(trials.length>=3){ trials=[]; tr.textContent=''; res.innerHTML='' }
+      t0=performance.now(); go.textContent='停（手鬆開／腳碰地／腳移動）'; now.textContent='計時中…'; mark(1); keepAwake(true); tone(880,0.3); tick();
+    });
+  }
+  /* ---------- 肌肉圖 / 關節圖: colourful body maps of the muscles and joints named in the exercises ---------- */
+  var ANAT=(function(){
+    var SKIN='#efcfb4', SKL='#b98f74';
+    // each shape is drawn for the left half (x<100) and mirrored; df = front view path, db = back view path, lp = number position
+    var MUS=[
+      {k:'scm',zh:'胸鎖乳突肌',en:'Sternocleidomastoid',c:'#ff6b6b',kw:['胸鎖乳突肌'],df:'M88,46C91,52 94,58 98,65L94,66C91,59 88,53 86,48Z',lpf:[84,44],
+       fn:'頸前兩側的帶狀肌肉，負責轉頭及低頭。'},
+      {k:'scal',zh:'斜角肌',en:'Scalenes',c:'#ffd43b',kw:['斜角肌'],df:'M89,55L85,67L80,68L87,53Z',lpf:[78,60],
+       fn:'頸側深層的肌肉，協助頸部側彎；深呼吸時提起上方肋骨。'},
+      {k:'trap',zh:'斜方肌',en:'Trapezius',c:'#4dabf7',kw:['斜方肌'],df:'M91,60C84,65 74,69 64,72L68,77C77,73 86,69 92,66Z',lpf:[72,66],
+       db:'M100,48L92,50C88,60 78,67 64,73C74,80 86,92 92,112L100,142Z',lpb:[96,124],
+       fn:'背部上方的大塊菱形肌肉。上部負責聳肩及承托頭頸，長時間用電腦最易繃緊；中下部把肩胛骨向後下拉。'},
+      {k:'levsc',zh:'提肩胛肌',en:'Levator scapulae',c:'#9775fa',kw:['提肩胛肌'],db:'M90,47C87,56 81,64 75,71L79,73C85,67 90,58 93,49Z',lpb:[80,58],
+       fn:'由頸椎連到肩胛骨上角，負責提起肩胛骨，常與頸肩痛有關。'},
+      {k:'delt',zh:'三角肌',en:'Deltoid',c:'#f783ac',kw:['三角肌'],df:'M63,72C52,76 49,90 51,104C56,101 62,95 66,87C68,80 67,75 63,72Z',lpf:[56,88],
+       db:'M63,72C52,76 49,90 51,104C56,101 62,95 66,87C68,80 67,75 63,72Z',lpb:[56,88],
+       fn:'包住肩膀的肌肉：前束把手臂向前舉（正面），後束把手臂向後拉（背面）。'},
+      {k:'pec',zh:'胸大肌',en:'Pectoralis major',c:'#ff922b',kw:['胸大肌'],df:'M98,72C88,70 76,72 67,80C68,93 72,104 80,108C88,111 96,109 98,104Z',lpf:[84,90],
+       fn:'胸前的扇形肌肉，把手臂向前及向內收。太緊會令肩膊向前（圓肩寒背）。'},
+      {k:'rhomb',zh:'菱形肌',en:'Rhomboids',c:'#20c997',kw:['菱形肌'],db:'M98,80L87,84L85,100L98,113Z',lpb:[91,96],
+       fn:'在兩塊肩胛骨之間（斜方肌下面），把肩胛骨向中間收，幫助挺胸。'},
+      {k:'obl',zh:'腹斜肌',en:'Obliques',c:'#94d82d',kw:['腹斜肌'],df:'M76,112C74,125 76,140 80,151L88,149C86,136 84,123 84,112Z',lpf:[80,130],
+       fn:'腹部兩側，負責轉身及側彎，並穩定軀幹。'},
+      {k:'lat',zh:'背闊肌',en:'Latissimus dorsi',c:'#3bc9db',kw:['背闊肌'],db:'M98,116C90,113 80,107 70,103C68,119 72,139 78,153C86,155 94,151 98,147Z',lpb:[82,132],
+       fn:'背部面積最大的肌肉，把手臂向下及向後拉，例如攀爬、划艇。'},
+      {k:'cuff',zh:'肩袖肌群',en:'Rotator cuff',c:'#e599f7',kw:['肩袖'],db:'M74,82C66,86 64,100 68,108C74,112 82,108 84,100C85,92 81,84 74,82Z',lpb:[74,96],
+       fn:'四條包住肩關節的小肌肉（圖中顯示在肩胛骨上的部分），穩定肩關節，讓手臂轉動。'},
+      {k:'tri',zh:'肱三頭肌',en:'Triceps',c:'#d9480f',kw:['肱三頭肌'],db:'M60,98C53,110 50,128 51,143L58,144C60,128 63,112 66,100Z',lpb:[56,122],
+       fn:'上臂後方，負責伸直手肘，例如推牆、由椅子撐起身。'},
+      {k:'ilio',zh:'髂腰肌（髖屈肌）',en:'Iliopsoas (hip flexors)',c:'#ae3ec9',kw:['髂腰肌','髖屈肌'],deep:1,df:'M92,142C88,160 85,176 87,194L92,193C92,176 93,160 95,143Z',lpf:[88,166],
+       fn:'由腰椎經骨盆前方連到大腿，負責提膝及屈髖；久坐容易變短。它在深層，圖中以虛線表示。'},
+      {k:'quad',zh:'股四頭肌',en:'Quadriceps',c:'#51cf66',kw:['股四頭肌'],df:'M75,198C71,222 71,250 77,268C81,273 89,273 92,267C94,246 94,222 91,200Z',lpf:[82,232],
+       fn:'大腿前方四條肌肉，負責伸直膝蓋；坐下站起、上樓梯都靠它，也保護膝關節。'},
+      {k:'add',zh:'內收肌群',en:'Hip adductors',c:'#66d9e8',kw:['內收肌'],df:'M93,194C97,203 99,218 99,238C98,243 95,243 94,239C93,224 92,208 93,194Z',lpf:[96,214],
+       fn:'大腿內側的一組肌肉，把雙腿向中間合攏，走路時協助穩定骨盆。'},
+      {k:'tib',zh:'脛前肌',en:'Tibialis anterior',c:'#ffc078',kw:['脛前肌'],df:'M77,290C75,310 76,334 79,350L84,350C83,330 83,308 82,290Z',lpf:[80,318],
+       fn:'小腿前方，把腳尖向上提，走路時避免拖腳絆倒。'},
+      {k:'gmed',zh:'臀中肌',en:'Gluteus medius',c:'#845ef7',kw:['臀中肌'],db:'M76,156C72,164 72,172 76,179L92,173C92,165 90,159 86,155Z',lpb:[82,166],
+       fn:'臀部外上方，單腳站立時穩定骨盆，與平衡及防跌很有關係。'},
+      {k:'gmax',zh:'臀大肌',en:'Gluteus maximus',c:'#f06595',kw:['臀大肌','臀肌'],db:'M76,177C72,189 76,201 86,205C94,207 99,201 99,191L99,171C92,171 84,173 76,177Z',lpb:[88,190],
+       fn:'人體最大的肌肉，負責伸直髖關節；站起、上樓梯及走路推進都靠它。'},
+      {k:'ham',zh:'膕繩肌',en:'Hamstrings',c:'#fab005',kw:['膕繩肌'],db:'M76,211C74,233 76,255 82,269L94,269C96,251 96,231 94,211Z',lpb:[85,238],
+       fn:'大腿後方三條肌肉，屈曲膝蓋及伸直髖關節；太緊會拉扯骨盆及腰背。'},
+      {k:'gast',zh:'腓腸肌',en:'Gastrocnemius',c:'#12b886',kw:['腓腸肌','小腿肌'],db:'M76,284C72,298 74,312 80,321C84,323 88,321 90,312C92,300 90,288 86,282Z',lpb:[82,302],
+       fn:'小腿肚上部，負責踮腳及推動步行；收縮時把靜脈血泵回心臟（「小腿肌泵」）。'},
+      {k:'sol',zh:'比目魚肌',en:'Soleus',c:'#38d9a9',kw:['比目魚肌','小腿肌'],db:'M78,323C76,335 78,347 82,353L86,353C88,345 88,333 88,323Z',lpb:[83,339],
+       fn:'在腓腸肌下方較深層，站立時持續工作，維持平衡。'},
+      {k:'cil',zh:'睫狀肌',en:'Ciliary muscle',c:'#339af0',kw:['睫狀肌'],eye:1,df:'M93,31m-3.4,0a3.4,3.4 0 1,0 6.8,0a3.4,3.4 0 1,0 -6.8,0Z',lpf:[84,24],
+       fn:'眼球內的細小肌肉，負責調節焦距；長時間看近物（手機、電腦）會令它疲勞。它在眼內，圖中只作標示。'}
+    ];
+    var JNT=[
+      {k:'neck',zh:'頸椎',en:'Cervical spine',c:'#ff6b6b',kw:['頸椎','頸部','頸側','頸肩'],x:['roll'],shape:'<rect x="96" y="49" width="8" height="17" rx="3"/>',lp:[110,58],mid:1,
+       fn:'七節頸椎讓頭部轉動、點頭及側彎；姿勢不良時頸部肌肉會長期繃緊。'},
+      {k:'scap',zh:'肩胛骨',en:'Shoulder blade (scapula)',c:'#9775fa',kw:['肩胛'],x:['chest'],shape:'<path d="M88,80L70,80L76,112Z" stroke-dasharray="3 2"/>',lp:[78,92],
+       fn:'貼在背上的三角形骨（圖中以虛線表示在身後），隨手臂滑動；活動不足易致圓肩及肩頸痛。'},
+      {k:'sh',zh:'肩關節（盂肱關節）',en:'Shoulder joint',c:'#4dabf7',kw:['肩關節','盂肱'],x:['wall','cross'],shape:'<circle cx="65" cy="78" r="7"/>',lp:[56,70],
+       fn:'球窩關節，是全身活動幅度最大的關節，靠肩袖肌群穩定。'},
+      {k:'tsp',zh:'胸椎',en:'Thoracic spine',c:'#20c997',kw:['胸椎','脊柱'],x:['chest'],shape:'<rect x="96" y="68" width="8" height="62" rx="3"/>',lp:[110,98],mid:1,
+       fn:'連接肋骨的十二節脊椎，負責轉身；久坐駝背會令它變僵硬。'},
+      {k:'lsp',zh:'腰椎及骨盆',en:'Lower back and pelvis',c:'#fab005',kw:['腰椎','骨盆'],x:[],shape:'<rect x="96" y="132" width="8" height="34" rx="3"/><path d="M74,160C76,176 86,186 100,188C114,186 124,176 126,160C116,170 108,172 100,172C92,172 84,170 74,160Z" fill-opacity=".55"/>',lp:[110,150],mid:1,
+       fn:'承托上身重量，彎腰時與骨盆一起活動；後大腿及髖部太緊會拉扯這裏。'},
+      {k:'hip',zh:'髖關節',en:'Hip joint',c:'#f06595',kw:['髖'],x:['sts','cst','squat','oneleg','stepup','sidestep'],shape:'<circle cx="87" cy="186" r="7"/>',lp:[74,190],
+       fn:'連接骨盆與大腿的球窩關節，負責走路、坐下站起及抬腿。'},
+      {k:'knee',zh:'膝關節',en:'Knee joint',c:'#51cf66',kw:['膝'],x:['sts','cst','calfst'],shape:'<circle cx="85" cy="276" r="7"/>',lp:[72,276],
+       fn:'屈伸雙腿；站起、蹲下及上落樓梯時承受很大壓力，要靠大腿肌肉保護。'},
+      {k:'ankle',zh:'踝關節',en:'Ankle joint',c:'#ffa94d',kw:['踝'],x:['calfst','heeltoe','bal','sls'],shape:'<circle cx="83" cy="364" r="6"/>',lp:[70,362],
+       fn:'讓腳掌上下活動；走路及保持平衡時，靠它不斷作細微調整。'}
+    ];
+    function exOf(o){                                // the exercises whose benefit line names this muscle or joint
+      var out=[], seen={};
+      TGROUPS.forEach(function(G){ G.list.forEach(function(x){
+        var g=GAIN[x.id]||'', hit=o.kw.some(function(w){ return g.indexOf(w)>=0 }) || (o.x||[]).indexOf(x.id)>=0;
+        if(hit && !seen[x.id]){ seen[x.id]=1; out.push({x:x,s:G.s,t:G.t}) } }) });
+      return out;
+    }
+    MUS.forEach(function(m){ m.ex=exOf(m) }); JNT.forEach(function(j){ j.ex=exOf(j) });
+    function mirror(s){ return s+'<g transform="translate(200,0) scale(-1,1)">'+s+'</g>' }
+    function body(back,faint){                       // a soft mannequin: head, torso, arms, legs
+      var half='<path d="M100,60L91,60L90,66C80,68 68,70 60,76C55,81 55,91 60,99L66,105C70,123 74,139 77,151C74,161 72,173 72,187L100,193Z"/>'
+        +'<path d="M64,82L54,148L47,212" fill="none" stroke-width="19" stroke="'+SKIN+'"/>'
+        +'<ellipse cx="45" cy="225" rx="7" ry="11"/>'
+        +'<path d="M86,190L84,276L83,362" fill="none" stroke-width="27" stroke="'+SKIN+'"/>'
+        +'<ellipse cx="'+(back?84:80)+'" cy="375" rx="11" ry="6"/>';
+      var s='<g fill="'+SKIN+'" stroke-linecap="round" stroke-linejoin="round"'+(faint?' opacity=".45"':'')+'>'+mirror(half)
+        +'<rect x="90" y="48" width="20" height="18" rx="4"/><ellipse cx="100" cy="31" rx="19" ry="23"/></g>';
+      if(!back && !faint) s+='<g fill="#5b3b2c"><ellipse cx="93" cy="31" rx="2" ry="1.6"/><ellipse cx="107" cy="31" rx="2" ry="1.6"/></g><path d="M95,42Q100,45 105,42" fill="none" stroke="#a0624a" stroke-width="1.2" stroke-linecap="round"/>';
+      if(back) s+='<path d="M100,66V186" stroke="'+SKL+'" stroke-width=".8" stroke-dasharray="2 3"/>';
+      return s;
+    }
+    function badge(n,p,c){ return '<g class="bd"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.6" fill="#0d2a44" stroke="'+c+'" stroke-width="1.4"/><text x="'+p[0]+'" y="'+(p[1]+2.4)+'" text-anchor="middle" font-size="6.8" font-weight="700" fill="#fff">'+n+'</text></g>' }
+    function musFig(back){
+      var s='<svg viewBox="30 4 140 386" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(back?'背面':'正面')+'肌肉圖">'+body(back), b='';
+      MUS.forEach(function(m,i){ var d=back?m.db:m.df; if(!d) return;
+        var one='<path d="'+d+'"/>', attr=' class="ms" data-k="'+m.k+'" fill="'+m.c+'" stroke="'+(m.deep?'#fff':'rgba(60,20,20,.45)')+'" stroke-width="'+(m.deep?1.1:.6)+'"'+(m.deep?' stroke-dasharray="3 2" fill-opacity=".6"':' fill-opacity=".92"');
+        s+='<g'+attr+'>'+mirror(one)+'</g>'; b+=badge(i+1,back?m.lpb:m.lpf,m.c) });
+      return s+b+'</svg>';
+    }
+    function jntFig(){
+      var bone='#f6efe4', s='<svg viewBox="30 4 140 386" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="關節圖">'+body(false,true);
+      var half='<path d="M98,68C88,66 76,68 66,76" /><path d="M65,80L56,146M55,152L48,210M88,190L86,270M85,282L84,358"/>'
+        +'<path d="M98,80C86,82 80,88 80,96M98,92C86,94 80,100 80,108M98,104C88,106 82,112 82,120M98,116C90,118 86,122 86,128"/>';
+      s+='<g fill="none" stroke="'+bone+'" stroke-width="3" stroke-linecap="round" opacity=".9">'+mirror(half)+'</g>';
+      var b='';
+      JNT.forEach(function(j,i){ var g='<g class="ms" data-k="'+j.k+'" fill="'+j.c+'" stroke="#fff" stroke-width="1">'; s+=g+(j.mid?j.shape:mirror(j.shape))+'</g>'; b+=badge(i+1,j.lp,j.c) });
+      return s+b+'</svg>';
+    }
+    var ov=null, mode='mus', sel='';
+    function build(){
+      ov=document.createElement('div'); ov.className='ov'; ov.hidden=true;
+      ov.innerHTML='<div class="ovin" role="dialog" aria-modal="true"><div class="ph"><b id="ovT"></b><span class="sp"></span>'
+        +'<div class="ovtabs"><button data-m="mus">🎨 肌肉圖</button><button data-m="jnt">🦴 關節圖</button></div><button id="ovX" aria-label="關閉">✕</button></div>'
+        +'<div class="figs" id="figs"></div><div class="chips" id="chips"></div><div class="info" id="info"></div></div>';
+      document.body.appendChild(ov);
+      ov.addEventListener('click',function(e){ if(e.target===ov) close() });
+      ov.querySelector('#ovX').addEventListener('click',close);
+      [].forEach.call(ov.querySelectorAll('.ovtabs button'),function(b){ b.addEventListener('click',function(){ show(b.dataset.m) }) });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape' && ov && !ov.hidden){ e.stopPropagation(); close() } });
+    }
+    function data(){ return mode==='mus'?MUS:JNT }
+    function show(m){
+      if(!ov) build(); mode=m; sel='';
+      ov.querySelector('#ovT').textContent=m==='mus'?'動作用到的肌肉':'動作用到的關節';
+      [].forEach.call(ov.querySelectorAll('.ovtabs button'),function(b){ b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false') });
+      var F=ov.querySelector('#figs');
+      F.innerHTML=m==='mus' ? '<figure>'+musFig(false)+'<figcaption>正面</figcaption></figure><figure>'+musFig(true)+'<figcaption>背面</figcaption></figure>'
+                            : '<figure class="one">'+jntFig()+'<figcaption>正面（肩胛骨在身後，以虛線表示）</figcaption></figure>';
+      F.className='figs'+(m==='jnt'?' j':'');
+      ov.querySelector('#chips').innerHTML=data().map(function(o,i){ return '<button data-k="'+o.k+'" style="--c:'+o.c+'"><i>'+(i+1)+'</i>'+o.zh+'</button>' }).join('');
+      [].forEach.call(ov.querySelectorAll('[data-k]'),function(el){ el.addEventListener('click',function(e){ e.stopPropagation(); pick(el.dataset.k) }) });
+      info(null); ov.hidden=false; ov.scrollTop=0;
+    }
+    function pick(k){
+      sel=(sel===k)?'':k; var o=null; data().forEach(function(q){ if(q.k===sel) o=q });
+      ov.querySelector('#figs').classList.toggle('dim',!!sel);
+      [].forEach.call(ov.querySelectorAll('[data-k]'),function(el){ el.classList.toggle('sel',el.dataset.k===sel) });
+      info(o);
+    }
+    function info(o){
+      var I=ov.querySelector('#info');
+      if(!o){ I.innerHTML='<span class="meta">按圖中的顏色或上面的名稱，看看這部分的作用，以及哪些動作會用到它。再按一次取消。</span>'; return }
+      var h='<div class="ih" style="--c:'+o.c+'"><b>'+o.zh+'</b> <span class="meta">'+o.en+'</span>'
+        +' <a href="https://zh.wikipedia.org/zh-hk/Special:Search?search='+encodeURIComponent(o.zh.replace(/（.*）/,''))+'" target="_blank" rel="noopener">維基百科 ↗</a></div><p>'+o.fn+'</p>';
+      h+=o.ex.length ? '<div class="meta">相關動作（按名稱開始）：</div><ul class="exl">'+o.ex.map(function(e){
+        return '<li><button data-id="'+e.x.id+'" data-s="'+e.s+'">'+esc(e.x.name)+'</button><span>'+esc(e.t)+'</span><small>'+esc(GAIN[e.x.id]||'')+'</small></li>' }).join('')+'</ul>'
+        : '<div class="meta">這裏的動作未有特別針對這部分。</div>';
+      I.innerHTML=h;
+      [].forEach.call(I.querySelectorAll('.exl button'),function(b){ b.addEventListener('click',function(){
+        var x=null; TGROUPS.forEach(function(G){ G.list.forEach(function(q){ if(q.id===b.dataset.id) x=q }) });
+        close(); setSuite(b.dataset.s,true); detail(x) }) });
+      if(window.innerWidth<700) I.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+    function close(){ if(ov) ov.hidden=true }
+    return {show:show};
+  })();
+  document.getElementById('mBtn').addEventListener('click',function(){ ANAT.show('mus') });
+  document.getElementById('jBtn').addEventListener('click',function(){ ANAT.show('jnt') });
+  setSuite(SUITES[suite]?suite:'warm');
+})();
+</script>
+</body>
+</html>
